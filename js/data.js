@@ -201,7 +201,7 @@ export const projects = [
     highlights: ['WooCommerce catalogue and checkout tailored for high-value products', 'Product pages tuned for high-resolution photography', 'Staging deployment for client review'],
     tech: ['WordPress', 'WooCommerce', 'Elementor', 'PHP'],
     image: 'assets/images/skl-watches.webp',
-    link: 'https://lightsalmon-skunk-273227.hostingersite.com/',
+    link: 'https://skl-watches.com/',
     linkLabel: 'Open staging site',
     gallery: []
   },
