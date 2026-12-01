@@ -190,19 +190,19 @@ export const projects = [
   },
   {
     id: 'skl-watches',
-    verified: '2026-11-02',
+    verified: '2026-12-02',
     title: 'SKL Luxury Watches',
     subtitle: 'Luxury watch store on WordPress + WooCommerce',
     category: 'WordPress & CMS',
-    status: 'staging',
+    status: 'live',
     featured: true,
     role: 'WordPress & WooCommerce development',
     summary: 'A luxury watch storefront built on WordPress and WooCommerce with Elementor, designed around large product imagery and a restrained buying flow.',
-    highlights: ['WooCommerce catalogue and checkout tailored for high-value products', 'Product pages tuned for high-resolution photography', 'Staging deployment for client review'],
+    highlights: ['WooCommerce catalogue and checkout tailored for high-value products', 'Product pages tuned for high-resolution photography', 'Production deployment for the live storefront'],
     tech: ['WordPress', 'WooCommerce', 'Elementor', 'PHP'],
     image: 'assets/images/skl-watches.webp',
     link: 'https://skl-watches.com/',
-    linkLabel: 'Open staging site',
+    linkLabel: 'Visit live site',
     gallery: []
   },
   {
