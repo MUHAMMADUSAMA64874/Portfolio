@@ -608,6 +608,20 @@ export const projects = [
     linkLabel: 'Visit live site'
   },
   {
+    id: 'technosol',
+    verified: '2026-12-08',
+    title: 'Technosol Pvt Ltd',
+    category: 'WordPress & CMS',
+    status: 'live',
+    role: 'WordPress development',
+    summary: 'Corporate technology and marketing site presenting Technosol’s infrastructure, surveillance, client computing, and business solutions.',
+    tech: ['WordPress', 'PHP', 'JavaScript'],
+    image: 'assets/images/technosol.webp',
+    thumb: 'assets/images/thumbs/technosol.webp',
+    link: 'https://technosol.com.pk/',
+    linkLabel: 'Visit live site'
+  },
+  {
     id: 'the-quantum-north',
     title: 'The Quantum North',
     category: 'WordPress & CMS',
