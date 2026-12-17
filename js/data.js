@@ -820,8 +820,8 @@ export const projects = [
     summary: 'A full Shopify theme built from sections and blocks, with configurable layouts and merchandising controls.',
     tech: ['Shopify', 'Liquid', 'JavaScript', 'CSS'],
     image: 'assets/images/ovelo-theme.webp',
-    link: '',
-    linkLabel: ''
+    link: 'https://ovelocoffee.com/',
+    linkLabel: 'See it live'
   },
   {
     id: 'seaholm-theme-source',
