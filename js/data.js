@@ -813,15 +813,21 @@ export const projects = [
   },
   {
     id: 'ovelo-theme',
-    title: 'OVELO Shopify Theme',
+    title: 'OVELO Coffee',
     category: 'Shopify & E-Commerce',
-    status: 'local',
-    role: 'Theme engineering',
-    summary: 'A full Shopify theme built from sections and blocks, with configurable layouts and merchandising controls.',
+    status: 'staging',
+    verified: '2026-12-19',
+    role: 'Shopify theme development',
+    summary: 'I built a Shopify storefront for a portable espresso kit. Customers can see the machine in use, check what comes in the bundle and browse the accessories separately.',
+    highlights: [
+      'Built reusable Liquid sections for the homepage and product pages.',
+      'Integrated a product video alongside six photos in a responsive gallery.',
+      'Checked the bundle image, variant and price from product page to cart.'
+    ],
     tech: ['Shopify', 'Liquid', 'JavaScript', 'CSS'],
     image: 'assets/images/ovelo-theme.webp',
     link: 'https://ovelocoffee.com/',
-    linkLabel: 'See it live'
+    linkLabel: 'ovelocoffee.com (password required)'
   },
   {
     id: 'seaholm-theme-source',

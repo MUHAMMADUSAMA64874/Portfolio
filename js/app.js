@@ -1,6 +1,6 @@
 // Portfolio front end. Content comes from data.js; this file only renders and animates.
 import { initMouseGuide } from './mouse.js?v=20261102';
-import { meta, statusMeta, about, experience, projects, categories, categoryShort, projectStats, education, languages, workflows, stack, certifications } from './data.js';
+import { meta, statusMeta, about, experience, projects, categories, categoryShort, projectStats, education, languages, workflows, stack, certifications } from './data.js?v=20261219';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -289,8 +289,16 @@ function openProject(id, list = ordered) {
   }
   $('.m-body', modal).scrollTop = 0;
 }
+// Direct links let visitors open an individual project from outside the archive.
+function openLinkedProject() {
+  const prefix = '#project-';
+  if (!location.hash.startsWith(prefix)) return;
+  const id = location.hash.slice(prefix.length);
+  if (ordered.some(project => project.id === id)) openProject(id);
+}
 function closeModal() { modal.close(); }
 modal.addEventListener('close', () => {
+  if (location.hash.startsWith('#project-')) history.replaceState(history.state, '', location.pathname + location.search);
   lenis?.start();
   if (finePointer && !reduced) document.documentElement.classList.add('has-cursor');
 });
@@ -452,6 +460,8 @@ function initPointer() {
 function boot() {
   initLenis();
   initPointer();
+  window.addEventListener('hashchange', openLinkedProject);
+  openLinkedProject();
   document.documentElement.classList.add('is-loaded');
   document.body.classList.add('is-loaded');
   runCounters(); rotate(); typeTerminal(); onScroll();
