@@ -1,6 +1,8 @@
-# Muhammad Usama — full-stack portfolio
+# Muhammad Usama — Senior Full-Stack & AI Engineer
 
 [Portfolio](https://muhammadusama64874.github.io/Portfolio/) · [CV](https://muhammadusama64874.github.io/Portfolio/cv.html) · [Workflow library](https://muhammadusama64874.github.io/Portfolio/n8n-hub.html)
+
+[Applied AI](https://muhammadusama64874.github.io/Portfolio/#ai) includes [PDF search with RAG](https://muhammadusama64874.github.io/Portfolio/n8n-hub.html#vector-database-b03d8a39), [research paper analysis](https://muhammadusama64874.github.io/Portfolio/n8n-hub.html#document-analysis) and [on-device hand recognition](https://muhammadusama64874.github.io/Portfolio/#project-asl-gesture-interpreter).
 
 The portfolio runs as a static GitHub Pages site under `/Portfolio/`. Its HTML, CSS, native JavaScript modules, photographs and fonts need no build step. Serve it over HTTP to load all modules and SVG symbols.
 
@@ -22,6 +24,13 @@ Drag across the portrait to turn the folded ring. The corner button pauses and r
 - `src/motion.js` handles Motion transitions, the pointer and touch controls, and the optional renderer. Only the homepage loads this module.
 - The compiled ES modules and library notices in `js/dist/` ship with GitHub Pages. To change them, run `npm ci` and `npm run build` after editing the source. Commit the source and compiled output together.
 - To test the animation, run `npx playwright install chromium --only-shell` if needed. Start `npm run preview` in one terminal and run `npm run test:motion` in another. Set the same PORT in both terminals for a custom preview port.
+
+## Interaction and project links
+
+- The boxing mouse on the hero divider cycles through project shortcuts. The original sprite sheets live under `assets/mouse/`. `js/mouse.js` plays them on demand.
+- `js/pointer.js` enables the custom cursor for a fine mouse pointer. It returns to the native pointer for forms, dialogs, touch and reduced motion.
+- The diagrams in `js/ai-plate.js` illustrate the projects locally. The workflow viewer accepts a workflow ID in its URL fragment. Keep IDs stable so links in the CV continue to work.
+- Replace placeholders with your own service credentials in your private n8n instance. Never commit a configured export.
 
 ## Editing guide
 

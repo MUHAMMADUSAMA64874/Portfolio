@@ -1,0 +1,56 @@
+/* The little guide walks along the rule beneath the introduction. */
+.guide-track{position:absolute;z-index:3;left:48%;bottom:0;transform:translateX(-50%);transition:left .28s ease-out}
+.guide{display:block;width:62px;height:65px;position:relative;isolation:isolate}
+.guide span{position:absolute;width:84px;aspect-ratio:160/216;bottom:-3px;left:50%;translate:-50% 0;background-size:calc(100% * var(--frames)) 100%;background-repeat:no-repeat;pointer-events:none;filter:drop-shadow(0 1px 1px #fff8)}
+.guide:after{content:"";position:absolute;bottom:0;height:4px;left:12%;right:12%;background:var(--text);opacity:.12;filter:blur(2px);border-radius:50%;z-index:-1}
+#guide-tip{position:absolute;right:92%;bottom:11px;align-items:center;white-space:nowrap;display:flex;gap:2px;background:var(--text);color:var(--bg);border-radius:14px 14px 3px 14px;box-shadow:0 8px 24px #07133e24}
+#guide-tip a{padding:12px 4px 12px 16px;font-size:14px;font-weight:530}
+#guide-tip a:hover{text-decoration:underline}
+#guide-tip :focus-visible{outline-color:var(--bg);outline-offset:-5px}
+#guide-tip button{width:40px;height:44px;font-size:20px}
+#ai{scroll-margin-top:-14px;padding-block:clamp(36px,3.6vw,55px) clamp(45px,5.2vw,82px)}
+.ai-examples{display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:5%}
+.ai-plate{position:relative;border-radius:16px;overflow:hidden;color:white;background:radial-gradient(ellipse at 58% 52%,#2656ee 1%,#102d90 46%,#091846 82%);isolation:isolate}
+.ai-plate span{position:absolute;top:6%;left:5%;font:500 12px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+.ai-plate .plate-label{top:auto;bottom:6%;left:auto;right:5%}
+.ai-plate svg:not(.cutout,.signature){display:block;width:100%;height:auto;stroke:none;fill:none}
+.ai-plate svg .point{fill:#c6ff69}
+.ai-list details{margin:0;border-color:var(--line-2)}
+.ai-list details:last-child{border-bottom:1px solid var(--line-2)}
+.ai-list summary{display:grid;grid-template-columns:2.5rem 1fr auto;align-items:center;line-height:1.22;font-size:clamp(20px,2.05vw,30px);padding:20px 0}
+.ai-list summary span{color:var(--muted);font:500 12px/1 var(--mono);letter-spacing:0}
+.ai-list summary:after{font-weight:400}
+.ai-list summary:hover,.ai-list details[open] summary,.ai-list details[open] summary span{color:var(--link)}
+.ai-list p,.ai-list a{margin-left:2.5rem}
+.ai-list p{color:var(--muted);font-size:clamp(16px,1.17vw,18px);line-height:1.57;max-width:54ch}
+.ai-list .text-link{width:fit-content;display:inline-flex;margin-block:8px 14px;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:5px}
+@media(prefers-reduced-motion:no-preference){
+  .ai-plate .signal{animation:trace 1.5s ease-out both}
+  @keyframes trace{from{stroke-dasharray:0 1500}to{stroke-dasharray:1500 0}}
+  .ai-list details[open] p{animation:enter .26s ease-out}
+}
+@media(max-width:960px){
+  .ai-examples{gap:3%;grid-template-columns:.88fr 1fr}
+  .ai-list summary{padding:14px 0;grid-template-columns:2rem 1fr auto}
+  .ai-list a,.ai-list p{margin-left:2rem}
+  .ai-plate span{font-size:10px}
+}
+@media(max-width:760px){
+  .ai-examples{grid-template-columns:minmax(0,1fr);gap:25px}
+  .ai-plate{aspect-ratio:1.6}
+  .ai-plate svg{margin-top:-2.1%}
+  #ai .section-top{gap:8px}
+  #ai .text-link{font-size:14px}
+  .hero{padding-bottom:65px}
+  .guide-track{left:87%!important}
+  .guide span{width:70px}
+  #guide-tip{right:80%}
+  #guide-tip a{font-size:12px;padding-left:12px}
+}
+@media(max-width:420px){
+  .ai-list summary{font-size:19px;grid-template-columns:1.65rem 1fr auto}
+  .ai-list p,.ai-list a{margin-left:1.65rem}
+  #ai .section-top a{font-size:12px;gap:3px}
+}
+@media(prefers-reduced-motion:reduce){.guide-track{transition:none}}
+@media print{.guide-track,.ai-plate{display:none}.ai-examples{display:block}}

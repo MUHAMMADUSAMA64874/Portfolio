@@ -10,7 +10,7 @@
 
 export const meta = {
   name: 'Muhammad Usama',
-  role: 'Full-Stack & Automation Engineer',
+  role: 'Senior Full-Stack & AI Engineer',
   location: 'Karachi, Pakistan',
   email: 'tahir12721@gmail.com',
   phone: '+92 320 7101485',
@@ -18,7 +18,7 @@ export const meta = {
   linkedin: 'https://www.linkedin.com/in/muhammad-usama-5996bb24b/',
   github: 'https://github.com/MUHAMMADUSAMA64874',
   resume: './Muhammad-Usama-CV.pdf',
-  headline: 'Full-Stack Developer & Automation Engineer',
+  headline: 'Senior Full-Stack & AI Engineer',
   since: 'January 2021',
   availability: 'Available now · 0-day notice',
   workModes: 'Remote worldwide · Hybrid / on-site in Karachi',
@@ -58,7 +58,7 @@ export const experience = [
     "company": "Decotechs",
     "location": "Karachi",
     "period": "Sep 2025 – Feb 2026",
-    "description": "I built 81+ workflows with n8n and Make to collect data, prepare reports and send alerts."
+    "description": "I shipped 81+ workflows with n8n and Make.com. One uses local Llama 3.2 for monthly reporting, saving an estimated 15–20 hours a month."
   },
   {
     "role": "Lead WordPress & Migration Engineer",
@@ -102,18 +102,18 @@ export const projects = [
   {
     id: 'n8n-workflow-hub',
     title: 'Reporting automation at Decotechs',
-    subtitle: 'Reporting, alerts and integrations',
+    subtitle: 'AI reporting, PDF search and document extraction',
     category: 'AI & Automation',
     status: 'local',
     featured: true,
     role: 'Automation architecture & delivery',
-    summary: 'I delivered 81+ workflows across n8n and Make at Decotechs. Sixteen examples are available here to explore, including the reporting pipeline.',
+    summary: 'I delivered 81+ workflows across n8n and Make at Decotechs. My 16 public examples include local LLM reporting, document extraction and retrieval-augmented generation (RAG).',
     highlights: [
       '81+ workflows shipped across lead capture, content, scraping and reporting',
       'Patterns for retries, error branches and idempotent re-runs',
       'LLM steps wrapped with validation before anything reaches a client system'
     ],
-    tech: ['n8n', 'Make.com', 'LLMs', 'REST APIs', 'Web scraping', 'MySQL'],
+    tech: ['n8n', 'Make.com', 'LLMs', 'RAG', 'Gemini', 'Claude', 'Supabase', 'Ollama', 'REST APIs', 'Web scraping', 'MySQL'],
     image: 'assets/images/n8n-workflow-hub.webp',
     thumb: 'assets/images/thumbs/n8n-workflow-hub.webp',
     link: './n8n-hub.html',

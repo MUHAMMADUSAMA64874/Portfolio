@@ -6,16 +6,16 @@
 }
 </style>
 <defs>
-  <pattern id="dot" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.6" fill="#473839"/></pattern>
-  <radialGradient id="light"><stop stop-color="#79382f" stop-opacity=".55"/><stop offset="1" stop-color="#221b1c" stop-opacity="0"/></radialGradient>
-  <g id="node"><rect x="-65" y="-65" width="130" height="130" rx="24" fill="#231f21" stroke="#655355" stroke-width="2.5"/><circle cx="-65" r="7" fill="#d9cbc4"/><circle cx="65" r="7" fill="#d9cbc4"/></g>
+  <pattern id="dot" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.6" fill="#344266"/></pattern>
+  <radialGradient id="light"><stop stop-color="#264fa8" stop-opacity=".55"/><stop offset="1" stop-color="#10152a" stop-opacity="0"/></radialGradient>
+  <g id="node"><rect x="-65" y="-65" width="130" height="130" rx="24" fill="#192543" stroke="#536a9e" stroke-width="2.5"/><circle cx="-65" r="7" fill="#d9cbc4"/><circle cx="65" r="7" fill="#d9cbc4"/></g>
 </defs>
-<rect width="920" height="550" fill="#181517"/><rect width="920" height="550" fill="url(#light)"/><rect width="920" height="550" fill="url(#dot)"/>
-<g fill="none" stroke="#f6704c" stroke-width="3"><path id="route" d="M-10 190h150M140 190c142 0 63 170 210 170h20c142 0 63-170 210-170h20c142 0 63 170 210 170h130"/></g>
-<use id="trace" href="#route" fill="none" stroke="#ffe1cb" stroke-linecap="round" stroke-width="6" stroke-opacity=".95" stroke-dasharray="0 2000"/>
+<rect width="920" height="550" fill="#0b1229"/><rect width="920" height="550" fill="url(#light)"/><rect width="920" height="550" fill="url(#dot)"/>
+<g fill="none" stroke="#688fff" stroke-width="3"><path id="route" d="M-10 190h150M140 190c142 0 63 170 210 170h20c142 0 63-170 210-170h20c142 0 63 170 210 170h130"/></g>
+<use id="trace" href="#route" fill="none" stroke="#e4edff" stroke-linecap="round" stroke-width="6" stroke-opacity=".95" stroke-dasharray="0 2000"/>
 <use href="#node" x="118" y="190"/><use href="#node" x="348" y="360"/><use href="#node" x="574" y="190"/><use href="#node" x="802" y="360"/>
 <path d="M95 155h33l16 17v51H95z" fill="#38c181"/><path d="M128 155v17h16" fill="#b2ffdc"/><path d="M106 184h26v23h-26zM106 192h26m-26 7h26m-13-15v23" stroke="white" stroke-width="3" fill="none"/>
-<path fill="none" stroke="#ff835b" stroke-linecap="round" stroke-width="6" d="M318 355v10m10-22v34m10-44v54m10-39v24m10-43v62m10-52v42m10-28v14"/>
+<path fill="none" stroke="#a1c4ff" stroke-linecap="round" stroke-width="6" d="M318 355v10m10-22v34m10-44v54m10-39v24m10-43v62m10-52v42m10-28v14"/>
 <path d="M548 155h34l17 17v51h-51z" fill="#f6aa39"/><path d="M582 155v17h17" fill="#fff2b9"/><rect x="559" y="182" width="29" height="22" fill="none" stroke="#fff" stroke-width="4"/>
 <g fill="none" stroke-width="12" stroke-linejoin="round"><path d="M772 383v-47l30 22 30-22v47" stroke="#ef5757"/><path d="M772 383v-33" stroke="#4285f4"/><path d="M832 383v-33" stroke="#34a853"/><path d="M832 350v-14l-8 6" stroke="#fbbb05"/></g>
 <g fill="#fff9f5" font-family="Segoe UI,sans-serif" font-size="23" font-weight="500" text-anchor="middle">

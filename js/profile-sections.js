@@ -1,14 +1,16 @@
-import { experience, certifications } from './data.js?v=20261220';
+import { experience, certifications } from './data.js?v=20261220-ai1';
 
 export const esc = text => String(text ?? '').replace(/[&<>"']/g, c =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 const skills = [
+  ['Applied AI', 'RAG, vector search, Gemini, Claude, Llama 3.2, Ollama'],
+  ['Vision', 'CameraX, MediaPipe, TensorFlow Lite'],
   ['Front end', 'React, JavaScript, HTML, CSS, Vite'],
   ['Back end', 'PHP, Laravel, Node.js, Python, REST APIs'],
-  ['Data', 'MySQL, PostgreSQL, MongoDB, Firebase'],
+  ['Data', 'MySQL, PostgreSQL, MongoDB, Supabase, Firebase'],
   ['Commerce', 'Shopify, Liquid, WordPress, WooCommerce, Stripe'],
-  ['Automation', 'n8n, Make, webhooks, Ollama, Google APIs']
+  ['Automation', 'n8n, Make.com, webhooks, OpenAI, Google APIs']
 ];
 
 export function renderProfileSections() {

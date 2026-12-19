@@ -63,3 +63,28 @@ test('The home page ships its own motion modules, static cover and controls', ()
   }
   assert.ok(read('js/dist/motion.js').includes('./kinetic.js'));
 });
+
+test('CV and portfolio point to the actual AI projects and workflow examples', () => {
+  for (const path of ['index.html','profile.html','cv.html']) {
+    const page = read(path);
+    assert.ok(page.includes('AI Engineer'),path);
+    for (const id of ['vector-database-b03d8a39','document-analysis']) {
+      assert.ok(page.includes('n8n-hub.html#'+id) && n8nWorkflows.some(w=>w.id===id),path+' '+id);
+    }
+    for (const [,id] of page.matchAll(/#project-([\w-]+)"/g)) assert.ok(projects.some(p=>p.id===id),id);
+  }
+  for (const action of ['idle','punch','flip','combo','cheer','walk','run']) {
+    assert.ok(existsSync(new URL('assets/mouse/'+action+'.webp',site)),action);
+  }
+});
+
+test('Shared workflow authentication headers use expressions or placeholders', () => {
+  for(const w of n8nWorkflows) {
+    for(const n of JSON.parse(w.workflowJson).nodes) {
+      for(const h of n.parameters?.headerParameters?.parameters || []) {
+        if(!/^(authorization|x-api-key)$/i.test(h.name)) continue;
+        assert.ok(/^(?:(?:Basic|Bearer) )?YOUR_[A-Z0-9_]+$|\{\{/.test(h.value),w.id+' has a literal credential header');
+      }
+    }
+  }
+});

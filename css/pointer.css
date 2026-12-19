@@ -1,0 +1,67 @@
+.cursor {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  pointer-events: none;
+  overflow: hidden;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html.has-cursor, html.has-cursor :is(a, button, summary, label, [role="button"]) { cursor: none !important }
+  html.has-cursor .cursor { display: block }
+  html.has-cursor .cover::after { content: none }
+}
+.cursor-dot, .cursor-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  will-change: translate;
+}
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px var(--bg);
+}
+.cursor-ring {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid color-mix(in srgb, var(--text) 40%, transparent);
+  transition: width .32s var(--ease), height .32s var(--ease), border-color .2s,
+    background-color .18s, transform .17s var(--ease);
+}
+.cursor.hover .cursor-ring {
+  width: 56px;
+  height: 56px;
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.cursor.label .cursor-ring {
+  width: 84px;
+  height: 84px;
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.cursor.label:not(.copy) .cursor-dot { opacity: 0 }
+.cursor-label {
+  color: var(--bg);
+  font: 620 13px/1 var(--f-body);
+  opacity: 0;
+  transform: scale(.65);
+  transition: transform .24s var(--ease), opacity .16s;
+}
+.cursor.label .cursor-label { opacity: 1; transform: none }
+/* Keep the small copy button visible below its label. */
+.cursor.copy .cursor-ring {
+  width: 56px;
+  height: 28px;
+  border-radius: 24px;
+  top: -40px;
+}
+.cursor.down .cursor-ring { transform: translate(-50%, -50%) scale(.85) }

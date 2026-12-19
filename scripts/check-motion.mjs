@@ -147,6 +147,20 @@ async function check(browser, scenario) {
       await expect(pause).toBeVisible();
       await compareFrames(page, canvas, true);
     }
+    if (!noJS) {
+      const guide = page.getByRole('button', {name:'Mouse guide, show a project'});
+      await guide.click();
+      await expect(page.locator('#guide-tip a')).toHaveAttribute('href','./n8n-hub.html#vector-database-b03d8a39');
+      if (reduced) {
+        assert.equal(await guide.evaluate(el => el.getAnimations({subtree:true}).length), 0);
+      }
+      await page.keyboard.press('Escape');
+      await expect(page.locator('#guide-tip')).toBeHidden();
+      await page.locator('.ai-list summary').nth(1).click();
+      await expect(page.locator('.plate-label')).toContainText('Structured records');
+      await page.locator('.ai-list details[open] a').click();
+      await expect(page.locator('.n8n-card[aria-pressed=true]')).toHaveAttribute('data-id','document-analysis');
+    }
     assert.deepEqual(errors, []);
   } finally {
     if (errors.length) console.error(scenario.name, errors);

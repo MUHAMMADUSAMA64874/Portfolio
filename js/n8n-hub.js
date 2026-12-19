@@ -1,5 +1,5 @@
-import { n8nWorkflows } from './workflows-data.js';
-import { icon } from './chrome.js?v=20261220';
+import { n8nWorkflows } from './workflows-data.js?v=20261220-ai1';
+import { icon } from './chrome.js?v=20261220-ai1';
 
 // Keep the original file IDs so previously downloaded workflows remain identifiable.
 const descriptions = {
@@ -9,14 +9,12 @@ const descriptions = {
   '47': ['Telegram assistant', 'Route incoming messages through Gemini and use a Google Sheets lookup for context.'],
   '48': ['WhatsApp lead capture', 'Extract incoming message fields from a webhook and append the lead to a Google Sheet.'],
   '17': ['Low stock alerts', 'Query MySQL for stock levels and notify a Slack channel when inventory falls below the threshold.'],
-  document: ['Document analysis', 'Watch a Drive folder for new files, extract structured fields with Gemini and update a spreadsheet.'],
   slide: ['Slide deck generation', 'Turn monthly metrics into a Google Slides report and archive the finished presentation in Drive.'],
   overdue: ['Jira ticket reminders', 'Check for overdue issues on a daily schedule and send a reminder through Gmail.'],
   publishing: ['Social publishing', 'Prepare posts from news and evergreen material for LinkedIn and Instagram.'],
   '11': ['Sheets to Notion', 'Clean spreadsheet rows and create a Notion database page for each item.'],
   '14': ['Gmail to Slack', 'Format incoming email as Markdown and send the result to a Slack channel.'],
   local: ['Browser data collection', 'Run a local browser script, process its output in batches and update records in Google Sheets.'],
-  vector: ['Document search', 'Split documents into chunks, store Gemini embeddings in Supabase and retrieve passages for questions.'],
   ticket: ['WhatsApp support tickets', 'Parse a support message, find matching records in MongoDB and route a reply.'],
   news: ['News roundup', 'Merge RSS feeds, sort the stories and prepare a digest for distribution.']
 };
@@ -32,7 +30,7 @@ const grid = $('n8n-cards-grid');
 const flow = $('n8n-nodes-flow');
 const viewport = $('n8n-pipeline-viewport');
 const preview = workflows.find(w => w.id.startsWith('w6-monthly-')) || workflows[0];
-let active = preview;
+let active;
 let zoom = 100;
 let exportText;
 
@@ -97,6 +95,16 @@ function showWorkflow(w) {
   for (const card of grid.children) card.setAttribute('aria-pressed', String(card.dataset.id === w.id));
 }
 
+function selectWorkflow(w, category) {
+  if (location.hash !== '#' + w.id) history.pushState({ category }, '', '#' + w.id);
+  showWorkflow(w);
+}
+
+function revealViewer() {
+  stage.focus({ preventScroll: true });
+  stage.scrollIntoView({ block: 'start' });
+}
+
 function filterBy(category) {
   for (const b of filters.children) b.setAttribute('aria-pressed', String(b.dataset.category === category));
   const visible = workflows.filter(w => category === 'All' || w.category === category);
@@ -110,13 +118,26 @@ function filterBy(category) {
     card.append(element('span', w.category + ' / ' + w.nodeCount + ' nodes', 'label'), element('strong', w.title), element('span', w.description));
     card.insertAdjacentHTML('beforeend', icon('up-right'));
     card.addEventListener('click', () => {
-      showWorkflow(w);
-      stage.focus({ preventScroll: true });
-      stage.scrollIntoView({ block: 'start' });
+      selectWorkflow(w, category);
+      revealViewer();
     });
     return card;
   }));
-  if (!visible.includes(active)) showWorkflow(visible[0]);
+  if (!visible.includes(active)) {
+    selectWorkflow(visible[0], category);
+  } else if (category !== (history.state?.category || 'All')) {
+    // Keep the filter on this history entry when the selected card stays visible.
+    history.replaceState({ category }, '');
+  }
+}
+
+function restoreSelection() {
+  const linked = workflows.find(w => w.id === location.hash.slice(1));
+  // Leave ordinary anchors such as the library skip link to the browser.
+  if (active && location.hash && !linked) return;
+  showWorkflow(linked || preview);
+  filterBy(history.state?.category === active.category ? active.category : 'All');
+  if (linked) revealViewer();
 }
 
 $('btn-copy-workflow').addEventListener('click', async () => {
@@ -161,5 +182,5 @@ for (const category of ['All', ...new Set(workflows.map(w => w.category))]) {
   button.addEventListener('click', () => filterBy(category));
   filters.append(button);
 }
-showWorkflow(preview);
-filterBy('All');
+window.addEventListener('hashchange', restoreSelection);
+restoreSelection();

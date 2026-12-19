@@ -4255,10 +4255,10 @@ void main() {
     vec3 light=normalize(vec3(-.58,.8,.7));
     float diffuse=clamp(.54+.45*dot(n,light)+localPosition.y*.19+groove*.12,0.,1.);
     float rim=pow(1.-abs(n.z),2.);
-    vec3 col=mix(vec3(.50,.065,.018),vec3(1.,.255,.055),smoothstep(.0,.63,diffuse));
-    col=mix(col,vec3(1.,.57,.23),pow(diffuse,4.));
-    col+=.19*vec3(1.,.89,.64)*pow(max(dot(n,normalize(light+vec3(0.,0.,1.))),0.),19.);
-    col+=rim*vec3(.18,.069,.028);
+    vec3 col=mix(vec3(.021,.055,.31),vec3(.1,.26,.98),smoothstep(.0,.63,diffuse));
+    col=mix(col,vec3(.45,.81,1.),pow(diffuse,3.25));
+    col+=.29*vec3(.71,.97,1.)*pow(max(dot(n,normalize(light+vec3(0.,0.,1.))),0.),19.);
+    col+=rim*vec3(.09,.14,.20);
     gl_FragColor=vec4(col,1.);
   }`,lm=`
   varying vec3 eyeNormal;
@@ -4272,7 +4272,7 @@ void main() {
     col=mix(col,mix(vec3(.47,.49,.5),silver,smoothstep(.13,.56,h)),smoothstep(.04,.12,h));
     col*=1.-.7*smoothstep(.48,.65,r.x)*(1.-smoothstep(.71,.86,r.x));
     col+=vec3(.55)*pow(max(dot(r,normalize(vec3(-.56,.75,.24))),0.),14.);
-    col=mix(col,vec3(1.,.33,.09),.9*smoothstep(.76,.97,dot(r,normalize(vec3(.8,-.66,-.1)))));
+    col=mix(col,vec3(.15,.33,1.),.9*smoothstep(.76,.97,dot(r,normalize(vec3(.8,-.66,-.1)))));
     col*=smoothstep(-.15,.32,n.z);
     gl_FragColor=vec4(col,1.);
   }`,Ic=`

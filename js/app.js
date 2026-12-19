@@ -1,12 +1,17 @@
-import { initChrome, icon } from './chrome.js?v=20261220';
-import { meta, projects, categories, categoryShort, statusMeta } from './data.js?v=20261220';
+import { initChrome, icon } from './chrome.js?v=20261220-ai1';
+import { meta, projects, categories, categoryShort, statusMeta } from './data.js?v=20261220-ai1';
 import { mountBookingExample } from './booking-example.js?v=20261220';
 import { cases } from './cases.js?v=20261220';
-import { renderProfileSections, esc } from './profile-sections.js?v=20261220';
+import { renderProfileSections, esc } from './profile-sections.js?v=20261220-ai1';
+
+import { initPlate } from './ai-plate.js?v=20261220-ai1';
+import { initMouseGuide } from './mouse.js?v=20261220-ai1';
 
 const $ = selector => document.querySelector(selector);
 initChrome();
 renderProfileSections();
+initMouseGuide();
+initPlate();
 $('#year').textContent = new Date().getFullYear();
 // Match the fixed menu to the section crossing the reading line.
 const menuLinks = [...document.querySelectorAll('#menu a')];
@@ -124,7 +129,7 @@ renderArchive();
 const dialog = $('#project');
 const prefix = '#project-';
 const byId = new Map(ordered.map(project => [project.id,project]));
-const curated = [...new Set([...document.querySelectorAll('#featured a[href^="#project-"]')]
+const curated = [...new Set([...document.querySelectorAll('#featured a[href^="#project-"], .ai-list a[href^="#project-"]')]
   .map(link => byId.get(link.hash.slice(prefix.length))))].filter(Boolean);
 let list = ordered, index = 0, shots = [];
 function renderProject(project) {
