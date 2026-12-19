@@ -1,16 +1,99 @@
+/* The handoff from the opening lap to the guide uses Usama's own sprite. */
+.splash{display:none}
+@media screen and (prefers-reduced-motion:no-preference){
+  .opening .splash{
+    position:fixed;inset:0;z-index:300;display:grid;place-items:center;
+    background:#0b1020;color:#f5f7ff;
+    animation:cover-limit 1.68s step-end forwards
+  }
+  .opening.unveil .splash{animation:lift-cover .36s cubic-bezier(.75,0,.2,1) forwards}
+  .imprint{position:relative;width:clamp(230px,40vw,445px);text-align:center}
+  .imprint svg:not(.cutout,.signature){width:67%;height:auto;margin:auto}
+  .ink-pass{animation:stamp-mark .82s cubic-bezier(.35,.04,.48,1) both}
+  .imprint p{font-size:clamp(16px,1.6vw,23px);letter-spacing:-.03em;font-weight:520}
+  .runway{position:relative;height:2px;margin:clamp(62px,8vw,86px) auto 16px;background:#303b5c}
+  .runway:before{content:"";position:absolute;inset:0;background:#547aff;transform-origin:left;animation:lap .88s .06s cubic-bezier(.35,.04,.48,1) both}
+  .runway span{position:absolute;inset:0;animation:cross-line .88s .06s cubic-bezier(.35,.04,.48,1) both}
+  .runway span:before{content:"";position:absolute;bottom:-3px;left:0;width:clamp(72px,9vw,100px);aspect-ratio:160/216;translate:-50% 0;scale:-1 1;
+    background:url('../assets/mouse/run.webp') no-repeat 0 0/1600% 100%;
+    animation:sprint .48s steps(16,end) 3}
+  @keyframes stamp-mark{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+  @keyframes sprint{to{background-position-x:106.666667%}}
+  @keyframes lap{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes cross-line{to{transform:translate3d(100%,0,0)}}
+  @keyframes lift-cover{to{transform:translateY(-101%);visibility:hidden}}
+  @keyframes cover-limit{to{visibility:hidden}}
+}
+
+/* Use the blue stop from MU as the punctuation on each section title. */
+.nav .talk,.button{border-radius:9px}
+.nav .talk{min-height:44px}
+.intro .primary{background:var(--accent);color:var(--bg)}
+.intro .primary:hover{background:var(--text)}
+.intro .outline{border:0;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--line-2)}
+.intro .outline:hover{background:transparent;color:var(--link);text-decoration-color:currentColor}
+.byline{border-top:1px solid var(--line-2)}
+@media(min-width:761px){
+  .byline{margin-right:-7.2%}
+  .hero figcaption{padding-left:5%}
+}
+.block{border-color:var(--line-2)}
+.block h2{display:block;font-weight:610;letter-spacing:-.05em}
+.block h2:after{content:"";display:inline-block;background:var(--accent);height:.145em;width:.145em;border-radius:50%;margin-left:.06em}
+.cover,.record img{border-radius:6px}
+.case-links a,#socials a,.scenarios button,.shots button,#reset,footer a{min-height:44px}
+footer a{display:inline-flex;align-items:center}
+.search{font-weight:540}
+.search input{font-weight:400;width:11.5em;height:44px}
+.search input::placeholder{color:var(--muted)}
+.gallery img{aspect-ratio:16/10}
+#certificate img{width:100%;aspect-ratio:640/450;object-fit:contain}
+.cert img{height:auto}
+summary:hover,.shots button:hover,.scenarios button:not([aria-pressed=true]):hover,footer a:hover{color:var(--link)}
+:is(button,a,summary):active{opacity:.8}
+button:disabled{opacity:.55;cursor:not-allowed}
+@media(min-width:961px){
+  /* Reading order is the same as on phones. The two in-depth projects
+     bookend the smaller storefront and calculator examples. */
+  .showcase{column-gap:5%}
+  .case:is(:first-child,:last-child){grid-column:1/-1;display:grid;grid-template-columns:55% 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:5%;align-items:start}
+  .case:is(:first-child,:last-child) .cover{grid-column:1;grid-row:1/-1;align-self:center;width:100%}
+  .case:last-child{grid-template-columns:1fr 55%}
+  .case:last-child .cover{grid-column:2}
+  .case:is(:first-child,:last-child) .eyebrow{margin-top:0;align-self:end}
+  .case:is(:first-child,:last-child) h3{font-size:clamp(34px,3.35vw,52px)}
+  .case:is(:first-child,:last-child) h3+p{margin:18px 0}
+  #experience{display:grid;grid-template-columns:32% 1fr;gap:5%}
+  #experience .section-top{flex-direction:column;align-items:start;justify-content:start;gap:16px}
+  #experience .job{grid-template-columns:36% 1fr;gap:8px 5%}
+  #experience .job:first-child{padding-top:8px}
+  #experience .job p{grid-column:2}
+}
+@media(max-width:760px){
+  .byline{margin-top:19px}
+  .intro .actions{margin-top:18px}
+  .intro .outline{padding-right:0}
+  .block h2{font-size:clamp(28px,7.15vw,39px)}
+  .section-top{flex-wrap:wrap}
+  .search input{width:0}
+}
 /* The little guide walks along the rule beneath the introduction. */
-.guide-track{position:absolute;z-index:3;left:48%;bottom:0;transform:translateX(-50%);transition:left .28s ease-out}
+.guide-track{position:absolute;z-index:3;left:44%;bottom:0;transform:translateX(-50%);transition:left .28s ease-out}
 .guide{display:block;width:62px;height:65px;position:relative;isolation:isolate}
+@media(min-width:1210px){
+  .guide[aria-expanded=false]:before{content:"Show a project";position:absolute;right:100%;bottom:16px;white-space:nowrap;font-size:14px;color:var(--muted);border-bottom:1px solid var(--line-2)}
+  .guide:hover:before{color:var(--link);border-color:currentColor}
+}
 .guide span{position:absolute;width:84px;aspect-ratio:160/216;bottom:-3px;left:50%;translate:-50% 0;background-size:calc(100% * var(--frames)) 100%;background-repeat:no-repeat;pointer-events:none;filter:drop-shadow(0 1px 1px #fff8)}
 .guide:after{content:"";position:absolute;bottom:0;height:4px;left:12%;right:12%;background:var(--text);opacity:.12;filter:blur(2px);border-radius:50%;z-index:-1}
 #guide-tip{position:absolute;right:92%;bottom:11px;align-items:center;white-space:nowrap;display:flex;gap:2px;background:var(--text);color:var(--bg);border-radius:14px 14px 3px 14px;box-shadow:0 8px 24px #07133e24}
 #guide-tip a{padding:12px 4px 12px 16px;font-size:14px;font-weight:530}
 #guide-tip a:hover{text-decoration:underline}
 #guide-tip :focus-visible{outline-color:var(--bg);outline-offset:-5px}
-#guide-tip button{width:40px;height:44px;font-size:20px}
+#guide-tip button{width:44px;height:44px;font-size:20px}
 #ai{scroll-margin-top:-14px;padding-block:clamp(36px,3.6vw,55px) clamp(45px,5.2vw,82px)}
 .ai-examples{display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:5%}
-.ai-plate{position:relative;border-radius:16px;overflow:hidden;color:white;background:radial-gradient(ellipse at 58% 52%,#2656ee 1%,#102d90 46%,#091846 82%);isolation:isolate}
+.ai-plate{position:relative;border-radius:6px;aspect-ratio:1.5;overflow:hidden;color:white;background:radial-gradient(ellipse at 58% 52%,#2656ee 1%,#102d90 46%,#091846 82%);isolation:isolate}
 .ai-plate span{position:absolute;top:6%;left:5%;font:500 12px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase}
 .ai-plate .plate-label{top:auto;bottom:6%;left:auto;right:5%}
 .ai-plate svg:not(.cutout,.signature){display:block;width:100%;height:auto;stroke:none;fill:none}
@@ -41,8 +124,7 @@
   .ai-plate svg{margin-top:-2.1%}
   #ai .section-top{gap:8px}
   #ai .text-link{font-size:14px}
-  .hero{padding-bottom:65px}
-  .guide-track{left:87%!important}
+  .guide-track{left:92%!important}
   .guide span{width:70px}
   #guide-tip{right:80%}
   #guide-tip a{font-size:12px;padding-left:12px}

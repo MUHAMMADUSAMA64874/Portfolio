@@ -2,10 +2,10 @@ import { initChrome, icon } from './chrome.js?v=20261220-ai1';
 import { meta, projects, categories, categoryShort, statusMeta } from './data.js?v=20261220-ai1';
 import { mountBookingExample } from './booking-example.js?v=20261220';
 import { cases } from './cases.js?v=20261220';
-import { renderProfileSections, esc } from './profile-sections.js?v=20261220-ai1';
+import { renderProfileSections, esc } from './profile-sections.js?v=folio2';
 
 import { initPlate } from './ai-plate.js?v=20261220-ai1';
-import { initMouseGuide } from './mouse.js?v=20261220-ai1';
+import { initMouseGuide } from './mouse.js?v=folio2';
 
 const $ = selector => document.querySelector(selector);
 initChrome();
@@ -159,6 +159,8 @@ function renderProject(project) {
   </div>`;
   if (project.id === 'chef-academy') mountBookingExample($('.booking-example'));
   if (!dialog.open) dialog.showModal();
+  // A keyboard step can replace the previously focused gallery/demo button.
+  if (!dialog.contains(document.activeElement)) dialog.querySelector('.close').focus({preventScroll:true});
   dialog.scrollTop = 0;
 }
 function syncHash() {

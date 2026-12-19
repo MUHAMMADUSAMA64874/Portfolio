@@ -4,6 +4,9 @@ import { chromium, expect } from 'playwright/test';
 
 const root = new URL('http://127.0.0.1:' + Number(process.env.PORT || 3300) + '/Portfolio/');
 const shell = process.env.PORTFOLIO_BROWSER || undefined;
+// Use the browser's normal compositor for timing. A forced software renderer
+// can stall the entire tab while it starts. Keep it available for GPU-less CI.
+const softwareGL = process.env.PORTFOLIO_SWIFTSHADER === '1';
 
 const cases = [
   { name: 'desktop', width: 1366 },
@@ -65,6 +68,21 @@ async function check(browser, scenario) {
   try {
     const page = await context.newPage();
     page.setDefaultTimeout(12000);
+    await page.addInitScript(() => {
+      window.coverEvents = [];
+      window.coverEnabled = false;
+      const watch = new MutationObserver(() => {
+        if (document.documentElement?.classList.contains('opening')) {
+          window.coverEnabled = true;
+          watch.disconnect();
+        }
+      });
+      watch.observe(document,{subtree:true,attributes:true,attributeFilter:['class']});
+      document.addEventListener('DOMContentLoaded', () => watch.disconnect(), {once:true});
+      document.addEventListener('animationstart', event => {
+        if (event.target.closest('.splash')) window.coverEvents.push(event.animationName);
+      });
+    });
     page.on('pageerror', err => errors.push(err.stack || err.message));
     page.on('response', response => {
       if (response.status() >= 400) errors.push(response.status() + ' ' + response.url());
@@ -97,6 +115,21 @@ async function check(browser, scenario) {
 
     await page.goto(root.href);
     await page.evaluate(() => document.fonts.ready);
+    // Measure within the page. Assertion backoff can miss the last sample on
+    // slow software renderers even after the overlay has already disappeared.
+    const waitStart = await page.evaluate(() => performance.now());
+    const waited = await page.waitForFunction(start => {
+      const cover = getComputedStyle(document.querySelector('.splash'));
+      if (cover.display === 'none' || cover.visibility === 'hidden') {
+        return {ms: Math.round(performance.now() - start)};
+      }
+    }, waitStart, {polling:35,timeout:softwareGL ? 12000 : 2600});
+    console.log(scenario.name, 'remaining cover time after fonts', (await waited.jsonValue()).ms, 'ms');
+    await expect(page.locator('.splash')).toBeHidden();
+    const opening = await page.evaluate(() => window.coverEvents);
+    assert.equal(await page.evaluate(() => window.coverEnabled), !(noJS || reduced));
+    if (reduced || noJS) assert.deepEqual(opening, []);
+    else if (opening.length) assert(opening.includes('cover-limit'), 'The cover needs a CSS fallback');
     if (dark) {
       await page.getByRole('button', { name: 'Switch to dark mode' }).click();
       await expect(page.getByRole('button', { name: 'Switch to light mode' })).toBeVisible();
@@ -148,6 +181,13 @@ async function check(browser, scenario) {
       await compareFrames(page, canvas, true);
     }
     if (!noJS) {
+      const bounds = await page.evaluate(() => {
+        const box = selector => document.querySelector(selector).getBoundingClientRect();
+        return [box('#name').bottom <= box('.portrait').top,
+          box('.networks').right <= box('.guide').left,
+          box('.guide').right <= innerWidth];
+      });
+      assert(bounds.every(Boolean), 'Cover elements must not overlap');
       const guide = page.getByRole('button', {name:'Mouse guide, show a project'});
       await guide.click();
       await expect(page.locator('#guide-tip a')).toHaveAttribute('href','./n8n-hub.html#vector-database-b03d8a39');
@@ -160,6 +200,17 @@ async function check(browser, scenario) {
       await expect(page.locator('.plate-label')).toContainText('Structured records');
       await page.locator('.ai-list details[open] a').click();
       await expect(page.locator('.n8n-card[aria-pressed=true]')).toHaveAttribute('data-id','document-analysis');
+      await page.goto(new URL('#project-chef-academy', root).href);
+      await expect(page.locator('#project[open]')).toBeVisible();
+      assert.deepEqual(await page.evaluate(() => window.coverEvents), [], 'A direct project link skips the cover');
+      await page.locator('.scenarios button').last().click();
+      await page.keyboard.press('ArrowRight');
+      // Deep links step through the whole archive, not the curated home list.
+      assert(new URL(page.url()).hash.startsWith('#project-') && !page.url().endsWith('#project-chef-academy'));
+      await page.keyboard.press('ArrowLeft');
+      assert(page.url().endsWith('#project-chef-academy'));
+      await page.keyboard.press('Escape');
+      await expect(page.locator('#project')).toBeHidden();
     }
     assert.deepEqual(errors, []);
   } finally {
@@ -171,7 +222,7 @@ async function check(browser, scenario) {
 (async () => {
   const browser = await chromium.launch({
     headless: true, executablePath: shell,
-    args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
+    args: softwareGL ? ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : []
   });
   try {
     for (const scenario of cases) {

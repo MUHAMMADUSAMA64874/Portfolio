@@ -73,7 +73,8 @@ export function initMouseGuide() {
     const dy = scrollY - last;
     last = scrollY;
     const distance = Math.min(scrollY / track.parentNode.offsetHeight, 1);
-    track.style.left = (48 + 40 * distance) + '%';
+    // The byline now contains a location and clock. Keep the path between them and the social links.
+    track.style.left = (44 + 8 * distance) + '%';
     if (!dy) return;
     sprite.style.scale = dy > 0 ? '-1 1' : '1 1';
     play(Math.abs(dy) > 24 ? 'run' : 'walk');

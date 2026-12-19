@@ -1,4 +1,4 @@
-import { animateMini as animate, inView, stagger } from 'motion';
+import { animateMini as animate, inView } from 'motion';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const panel = document.querySelector('.print');
@@ -73,7 +73,8 @@ async function loadScene() {
 
 function sync() {
   if (failed) return;
-  const playing = !paused && visible && !document.hidden && !document.querySelector('dialog[open]');
+  const playing = !paused && visible && !document.hidden && !document.querySelector('dialog[open]') &&
+    !document.documentElement.classList.contains('opening');
   if (!effect) {
     if (playing && !loading) loadScene();
     return;
@@ -105,6 +106,7 @@ new MutationObserver(() => {
 }).observe(document.documentElement, { attributes:true, attributeFilter:['data-theme'] });
 
 document.addEventListener('visibilitychange',sync);
+window.addEventListener('coverclosed',sync,{once:true});
 for (const dialog of document.querySelectorAll('dialog')) {
   new MutationObserver(sync).observe(dialog, {attributes:true, attributeFilter:['open']});
 }
@@ -142,25 +144,13 @@ panel.addEventListener('lostpointercapture',e => {
 });
 panel.addEventListener('pointerleave',()=> { aimX = aimY = 0; });
 
-// Start from the real, visible content. No opacity classes are required for
-// initial paint, fragment navigation, printing or a failed animation import.
+// Only the project photographs move into their crop. Keep the text still,
+// including on direct visits to a case or to a section further down the page.
 if (!reduced.matches && 'animate' in Element.prototype) {
-  if (!location.hash && window.scrollY < 20 && performance.now() < 1500) {
-    animate('.name-line', {transform:['translateY(98%) rotate(3deg)','none']},
-      {duration:.68,delay:stagger(.085),ease});
-    animate('.intro .period', {transform:['scale(0)','scale(1.22)','scale(1)']},
-      {duration:.38,delay:.49,ease:'easeOut'});
-    animate('.intro .role, .intro .pitch, .intro .actions', {
-      opacity:[.12,1],transform:['translateY(14px)','none']
-    }, {duration:.56,delay:stagger(.07,{startDelay:.13}),ease});
-  }
-  inView('.section-top, .case, .job, .story, .skill, .contact-grid',el=>{
+  inView('.academy, .watch',el=>{
     if (reduced.matches || el.getBoundingClientRect().top < 50) return;
-    const turn = el.querySelector('h2 > svg');
-    if (turn) animate(turn,{transform:['rotate(-115deg) scale(.65)','none']},{duration:.82,ease});
-    animate(el,{opacity:[.45,1],transform:['translateY(21px)','none']},
-      {duration:.55, delay:el.matches('.case:nth-child(even)') && innerWidth>760 ? .065 : 0, ease});
-  },{margin:'0px 0px -2% 0px'});
+    animate(el,{clipPath:['inset(0 0 14% 0)','inset(0)']},{duration:.52,ease});
+  });
   for (const cover of document.querySelectorAll('.cover')) {
     cover.addEventListener('pointermove', e=>{
       if (e.pointerType==='touch' || reduced.matches) return;

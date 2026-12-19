@@ -26,7 +26,7 @@ export function renderProfileSections() {
   byId('cert-count').textContent = '(' + certs.length + ')';
   byId('certs').innerHTML = certs.map((cert,index) =>
     `<button type="button" class="cert" data-cert="${index}" aria-haspopup="dialog">
-      <img loading="lazy" src="${esc(cert.thumb)}" alt="">${esc(cert.title)}<small>${esc(cert.issuer)}</small>
+      <img loading="lazy" width="640" height="450" src="${esc(cert.thumb)}" alt="">${esc(cert.title)}<small>${esc(cert.issuer)}</small>
     </button>`).join('');
   const dialog = byId('certificate');
   byId('certs').addEventListener('click', event => {
@@ -35,7 +35,7 @@ export function renderProfileSections() {
     const cert = certs[Number(btn.dataset.cert)];
     const image = dialog.querySelector('img');
     image.src = cert.image;
-    image.alt = cert.title + ' — ' + cert.issuer;
+    image.alt = cert.title + ', ' + cert.issuer;
     dialog.querySelector('a').href = cert.url;
     dialog.showModal();
   });
