@@ -1,60 +1,46 @@
-# Muhammad Usama — Portfolio
+# Muhammad Usama — full-stack portfolio
 
-Portfolio of a Full-Stack WordPress Developer & AI Automation Engineer.
-Live: https://muhammadusama64874.github.io/Portfolio/
+[Portfolio](https://muhammadusama64874.github.io/Portfolio/) · [CV](https://muhammadusama64874.github.io/Portfolio/cv.html) · [Workflow library](https://muhammadusama64874.github.io/Portfolio/n8n-hub.html)
 
-## Rules
+The portfolio runs as a static GitHub Pages site under `/Portfolio/`. Its HTML, CSS, native JavaScript modules, photographs and fonts need no build step. Serve it over HTTP to load all modules and SVG symbols.
 
-1. **Show all the work.** Staging builds, local projects and sites that have gone offline stay listed.
-2. **Never label a dead link live.** Every project has a `status` from a real check (`live`, `staging`,
-   `local`, `archive`, `down`) and the date it was checked (`verified`, else `meta.lastAudit`).
-3. **Label the real platform.** Categories and tech reflect what the live site actually runs
-   (checked 2 November 2026 — WordPress, Shopify, Webflow, Squarespace, Next.js, custom).
-4. **One contact address.** `tahir12721@gmail.com`, everywhere.
-5. **Protect content without hurting recruiters.** `js/protect.js` blocks right-click, dragging and
-   selection on screenshots, certificates and photos, and adds a source credit to long copies.
-   Contact details and CV text stay selectable and the CV stays printable.
-6. **No secrets in the repo.** `js/workflows-data.js` is sanitised (no credentials, hosts or run data).
+## Local preview
 
-## Inventory
+On Windows, open `Preview.cmd` with Node.js installed. Alternatively, use Node.js 24 from the project root.
 
-- 90 projects: 35 live client sites, 7 staging, 30 local builds, 1 archive, 16 offline (+1 practice site)
-- 8 certifications with official images and verification links
-- Commander Safeguard Web Museum under `commander-safeguard/` (static export, 1,170 archived files)
-
-## Structure
-
-| Path | What it is |
-| --- | --- |
-| `index.html`, `js/app.js`, `css/site.css` | Home page: hero, work, automation, stack, archive, experience, certifications, about, contact |
-| `js/data.js` | Single source of truth: projects, experience, stack, certifications, education |
-| `js/mouse.js` | The boxing-mouse guide (sprites in `assets/mouse/`) |
-| `js/chrome.js`, `css/chrome.css` | Shared nav, theme, cursor and mouse for sub-pages |
-| `profile.html`, `cv.html`, `n8n-hub.html` | Long-form profile, printable CV (`Muhammad-Usama-CV.pdf`), n8n workflow hub |
-| `commander-safeguard/` | Restored museum (Ruffle emulator in `commander-safeguard/ruffle/`, MIT/Apache licensed) |
-| `js/protect.js`, `js/theme-init.js` | Content protection and pre-paint theme |
-| `scripts/serve.mjs` | Local preview server that mirrors GitHub Pages (`/Portfolio/` base) |
-| `scripts/audit-data.mjs` | Data audit: duplicate ids, missing files, bad statuses |
-
-Local-only folders (`equinix/`, `menucanvas/`, `caybookme/`, `dragon/`, `.tmp/`) are git-ignored.
-
-## Security
-
-- Every page has a Content Security Policy, a strict referrer policy and no inline scripts.
-- The site breaks out of foreign frames (clickjacking).
-- `robots.txt` allows search engines and link previews and blocks AI-training crawlers.
-
-## Run locally
-
-```bash
-node scripts/serve.mjs   # http://localhost:3300/Portfolio/
+```sh
+node scripts/serve.mjs
 ```
 
-## Adding a project
+Open http://127.0.0.1:3300/Portfolio/ and stop the server with Ctrl+C. The server only listens on the local loopback address. Set the PORT environment variable to use a different port.
 
-Append an object to `projects` in `js/data.js` (`id`, `title`, `category`, `status`, `verified`,
-`summary`, `tech`, `image`, `link`), add `assets/images/thumbs/<image-name>.webp` (800×520), then:
+## Motion and the portrait
 
-```bash
+Drag across the portrait to turn the folded ring. The corner button pauses and resumes the animation. A still frame keeps the illustration visible when WebGL 2 is unavailable, scripts are disabled, reduced motion is requested or the browser reports data saving. The renderer stops when the portrait leaves the viewport, the tab goes into the background or a dialog opens.
+
+- `src/kinetic.js` builds the sculpture with Three.js. The vertex shader folds a parametric surface around a circle and derives the lighting normals from neighbouring samples.
+- `src/motion.js` handles Motion transitions, the pointer and touch controls, and the optional renderer. Only the homepage loads this module.
+- The compiled ES modules and library notices in `js/dist/` ship with GitHub Pages. To change them, run `npm ci` and `npm run build` after editing the source. Commit the source and compiled output together.
+- To test the animation, run `npx playwright install chromium --only-shell` if needed. Start `npm run preview` in one terminal and run `npm run test:motion` in another. Set the same PORT in both terminals for a custom preview port.
+
+## Editing guide
+
+- `index.html` contains the introduction, selected projects, live links and existing contact form. The home page and `profile.html` share career and credential rendering via `js/profile-sections.js`.
+- `js/data.js` contains the full portfolio archive, including staging work, practice builds and projects whose public site has gone offline. A project record counts work, not necessarily a unique client. Preserve the IDs used by incoming links such as [OVELO](https://muhammadusama64874.github.io/Portfolio/#project-ovelo-theme).
+- Record a check date for each live or staging site. Keep inaccessible projects as previews when a public URL cannot be verified. Use `down` for confirmed outages. Check the page content as well as the status code. A parked domain can still return 200.
+- To add a project, provide an ID, title, role, summary, category, status, verification date, technologies and image. Add an 800 × 520 WebP thumbnail in `assets/images/thumbs/` with the same base name, or set `thumb` explicitly.
+- `js/cases.js` holds engineering notes for selected projects. Add the corresponding `#project-<id>` links to the featured section of `index.html`. The example in `js/booking-example.js` runs entirely in memory.
+- `cv.html` and `Muhammad-Usama-CV.pdf` are the screen and PDF versions of the same résumé. Check both when updating roles or dates. Keep the email address consistent with `meta.email`.
+- Review workflow exports for credentials, private hosts, contact information and run data before updating `js/workflows-data.js`. The example library displays a connected path and a full node list. Exported templates are inactive and require configuration.
+- The archive preserves the local Windows XP build and Commander Safeguard web museum. Do not change their nested paths.
+- Geist and Geist Mono are served locally. Their SIL Open Font License texts are in `assets/fonts/`. The Chef Academy case uses the [course photograph](https://www.chefacademyoflondon.com/wp-content/uploads/2026/05/professional-chef-course-1.webp) and [academy logo](https://www.chefacademyoflondon.com/wp-content/plugins/chef-academy-responsive-media/assets/academy-logo-320.webp) from the academy's public site.
+- The portrait is the original headshot. The initials and decorative handwritten name are drawn for this site. The social preview is `assets/images/usama-preview.png`.
+
+## Before publishing
+
+```sh
 node scripts/audit-data.mjs
+node --test scripts/test-portfolio.mjs
 ```
+
+Review light and dark themes, mobile navigation, direct project links, search, filters, certificates, workflow preview, CV download and keyboard focus. Never include scratch files from `.tmp/`, private source exports or client credentials in a deployment.

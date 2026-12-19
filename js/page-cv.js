@@ -1,3 +1,3 @@
-import { initChrome } from './chrome.js?v=20261102';
-initChrome({ current: 'cv', messages: { top: ['idle', 'Print it, download it, or send it to your hiring manager 📄'] } });
+import { initChrome } from './chrome.js?v=20261220';
+initChrome({ current: 'cv' });
 document.getElementById('print-cv')?.addEventListener('click', () => window.print());

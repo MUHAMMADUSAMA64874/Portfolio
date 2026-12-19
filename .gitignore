@@ -34,3 +34,6 @@ equinix/
 menucanvas/
 caybookme/
 dragon/
+
+# Development tools, never needed by GitHub Pages
+node_modules/

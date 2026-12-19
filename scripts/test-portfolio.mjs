@@ -1,0 +1,65 @@
+// Run with node --test scripts/test-portfolio.mjs before publishing.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { projects, certifications } from '../js/data.js';
+import { cases } from '../js/cases.js';
+import { bookingPath } from '../js/booking-example.js';
+import { n8nWorkflows } from '../js/workflows-data.js';
+
+const site = new URL('../', import.meta.url);
+const read = file => readFileSync(new URL(file,site),'utf8');
+test('Each featured link has a case, a project and supporting screenshots', () => {
+  const casesOnPage = new Set([...read('index.html').matchAll(/href="#project-([\w-]+)"/g)].map(m=>m[1]));
+  assert.deepEqual(casesOnPage, new Set(Object.keys(cases)));
+  for (const id of casesOnPage) {
+    const entry = projects.find(p=>p.id===id);
+    assert.ok(entry?.image && existsSync(new URL(entry.image,site)), id);
+    assert.ok(cases[id].length >= 2);
+  }
+});
+test('Project links match public availability', () => {
+  for (const p of projects) {
+    if (p.status === 'live') assert.match(p.link, /^https:\/\//, p.id);
+    if (['preview','down'].includes(p.status)) assert.ok(!p.link,p.id);
+    if (p.link?.startsWith('./')) assert.ok(existsSync(new URL(p.link,site)),p.id);
+  }
+});
+test('Public pages and certificates use shipped assets', () => {
+  for (const file of ['index.html','profile.html','cv.html','n8n-hub.html','404.html']) {
+    for (const [,href] of read(file).matchAll(/(?:href|src|content)="((?:\.\/|(?:https:\/\/muhammadusama64874.github.io)?\/Portfolio\/)[^"]*)"/g)) {
+      const path = href.replace(/^(https:\/\/muhammadusama64874.github.io)?\/Portfolio\//,'./').split(/[?#]/)[0];
+      assert.ok(existsSync(new URL(path,site)),file+' '+path);
+    }
+  }
+  for (const c of certifications) {
+    assert.ok(existsSync(new URL(c.thumb,site)) && existsSync(new URL(c.image,site)),c.title);
+    assert.match(c.url,/^https:\/\//);
+  }
+});
+test('An open intake allows enrolment. The fifth pending request triggers an alert', () => {
+  assert.equal(bookingPath(2,0)[1],'Enrolment form');
+  assert.equal(bookingPath(0,1)[1],'Waitlist form');
+  assert.doesNotMatch(bookingPath(0,3)[2],/alert/);
+  assert.match(bookingPath(0,4)[2],/alert/);
+});
+test('The workflow library and published counts agree', () => {
+  assert.ok(read('index.html').includes('Explore '+n8nWorkflows.length+' workflows'));
+  for (const item of n8nWorkflows) assert.equal(JSON.parse(item.workflowJson).nodes.length,item.nodeCount);
+});
+
+test('Workflow templates do not point to a personal folder or a real WhatsApp number', () => {
+  for (const workflow of n8nWorkflows) {
+    const content = JSON.stringify(JSON.parse(workflow.workflowJson).nodes.map(n=>n.parameters));
+    assert.doesNotMatch(content, /[a-z]:\\+Users\\+|\d{7,}@(g|c)\.us|@\d{7,}/i,workflow.id);
+  }
+});
+test('The home page ships its own motion modules, static cover and controls', () => {
+  const html = read('index.html');
+  assert.match(html,/class="motion-toggle"[^>]*hidden/);
+  assert.match(html,/assets\/images\/kinetic\.webp/);
+  for (const file of ['motion.js','kinetic.js','licenses.txt']) {
+    assert.ok(existsSync(new URL('js/dist/'+file,site)),file);
+  }
+  assert.ok(read('js/dist/motion.js').includes('./kinetic.js'));
+});

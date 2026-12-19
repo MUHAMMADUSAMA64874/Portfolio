@@ -18,8 +18,8 @@ export const meta = {
   linkedin: 'https://www.linkedin.com/in/muhammad-usama-5996bb24b/',
   github: 'https://github.com/MUHAMMADUSAMA64874',
   resume: './Muhammad-Usama-CV.pdf',
-  headline: 'Full-Stack WordPress Developer & AI Automation Engineer',
-  years: '4+',
+  headline: 'Full-Stack Developer & Automation Engineer',
+  since: 'January 2021',
   availability: 'Available now · 0-day notice',
   workModes: 'Remote worldwide · Hybrid / on-site in Karachi',
   timezone: 'PKT (UTC+5)',
@@ -34,88 +34,66 @@ export const statusMeta = {
   local: { label: 'Local build', tone: 'local', description: 'Runs locally — offline project.' },
   archive: { label: 'Archive', tone: 'archive', description: 'Preserved / restored project.' },
   github: { label: 'GitHub', tone: 'github', description: 'Source available on GitHub.' },
+  preview: { label: 'Preview only', tone: 'preview', description: 'Screenshot available. Public URL unconfirmed.' },
   down: { label: 'Offline', tone: 'down', description: 'Offline — archived client project.' }
 };
 
-export const about = [
-  "I'm a <strong>Full-Stack & Automation Engineer</strong> from Karachi, Pakistan, with 4+ years of hands-on experience building scalable web systems, AI-powered automation workflows, and custom WordPress solutions that solve real business problems.",
-  "My work spans <strong>PHP, Laravel, JavaScript, Python, WordPress, WooCommerce, n8n, OpenCV, Firebase, MySQL, MSSQL, REST APIs</strong>, and AI-integrated backend systems. I build clean WordPress themes and custom functionality without depending on page builders when a more reliable architecture is needed.",
-  "Recently, I have been focused on <strong>AI automation workflows</strong>, connecting LLMs, APIs, databases, web scraping tools, and backend systems to reduce manual work and increase operational efficiency.",
-  "I focus on systems that are <strong>cleanly structured, performance-optimized, scalable, and automation-ready</strong>. Whether the project is a WooCommerce build, a REST API, an n8n workflow, or a custom backend integration, I care about reliability as much as the interface.",
-  "I am currently completing my degree at PAF-Karachi Institute of Economics & Technology while working across full-stack development, advanced WordPress development, backend engineering, and AI automation projects."
-];
-
-export const skills = [
-  {
-    title: 'Full-Stack Development',
-    tags: ['PHP', 'Laravel', 'JavaScript', 'Python', 'REST APIs', 'Responsive Interfaces']
-  },
-  {
-    title: 'AI Automation',
-    tags: ['n8n', 'Make.com', 'LLM Workflows', 'Ollama', 'API Integrations', 'Chatbots']
-  },
-  {
-    title: 'WordPress Development',
-    tags: ['Custom Themes', 'Plugin Customization', 'WooCommerce', 'Performance Optimization']
-  },
-  {
-    title: 'Data & Computer Vision',
-    tags: ['MySQL', 'MSSQL', 'Firebase', 'OpenCV', 'Scraping Pipelines', 'Data Analysis']
-  },
-  {
-    title: 'Engineering Tools',
-    tags: ['Version Control', 'React.js', 'jQuery', 'Backend Architecture', 'Deployment Support']
-  }
-];
-
 export const experience = [
   {
-    role: 'WordPress Developer',
-    company: 'Codencoders',
-    location: 'Karachi, Pakistan',
-    period: 'February 2026 – Present',
-    description: 'Advanced WordPress development, enterprise client site delivery, and custom plugin functionality without page builder bloat.',
-    skills: ['WordPress', 'PHP 8', 'WooCommerce', 'REST APIs', 'Custom Theme Architecture']
+    "role": "AI Automation & Full-Stack Developer",
+    "company": "Codencoders",
+    "location": "Karachi",
+    "period": "Feb 2026 – Present",
+    "description": "I build storefronts, custom plugins and content models that let client teams edit their own pages."
   },
   {
-    role: 'n8n Automation Engineer',
-    company: 'Decotechs',
-    location: 'Karachi, Pakistan',
-    period: 'September 2025 – February 2026',
-    description: 'Architected and deployed 81+ AI-driven automation workflows with n8n, Make.com, LLMs, web scrapers, and multi-channel notification bots.',
-    skills: ['n8n', 'Make.com', 'OpenAI API', 'Web Scraping', 'MySQL', 'Telegram / Slack Bots']
+    "role": "Full Stack Engineer",
+    "company": "Self-employed",
+    "location": "Remote",
+    "period": "Jan 2021 – Present",
+    "description": "I connect websites to payment, booking and CRM systems through APIs and webhooks."
   },
   {
-    role: 'WordPress Developer',
-    company: 'Diznik',
-    location: 'Karachi, Pakistan',
-    period: 'July 2024 – July 2025',
-    description: 'Bespoke WordPress theme and e-commerce development, speed optimization, and responsive design systems.',
-    skills: ['WordPress', 'PHP', 'JavaScript', 'ACF Pro', 'CSS3 / Responsive']
+    "role": "n8n Automation Engineer",
+    "company": "Decotechs",
+    "location": "Karachi",
+    "period": "Sep 2025 – Feb 2026",
+    "description": "I built 81+ workflows with n8n and Make to collect data, prepare reports and send alerts."
   },
   {
-    role: 'Web Developer',
-    company: 'XPACE TECHNOLOGIES (Pvt) Ltd',
-    location: 'Karachi, Pakistan',
-    period: 'May 2024 – July 2024',
-    description: 'Full-stack web engineering across responsive frontend interfaces, database models, and backend endpoints.',
-    skills: ['Full-Stack', 'Laravel', 'JavaScript', 'MySQL', 'Bootstrap']
+    "role": "Lead WordPress & Migration Engineer",
+    "company": "Chef Academy of London & Online",
+    "location": "UK, freelance",
+    "period": "2025 – Present",
+    "description": "I led the six-language migration and developed the enrolment and waitlist plugin for the London academy."
   },
   {
-    role: 'WordPress Developer',
-    company: 'BrandSoft Solutions',
-    location: 'Karachi, Pakistan',
-    period: 'October 2023 – February 2024',
-    description: 'Theme customization, custom WooCommerce flows, bug resolution, and live production deployments.',
-    skills: ['WordPress', 'WooCommerce', 'Theme Customization', 'PHP']
+    "role": "WordPress Developer",
+    "company": "Diznik",
+    "location": "Karachi",
+    "period": "Jul 2024 – Jul 2025",
+    "description": "I turned Figma designs into WordPress themes and WooCommerce stores and handled deployments."
   },
   {
-    role: 'SEO & WordPress Intern',
-    company: 'DigiSkills.pk',
-    location: 'Online',
-    period: 'November 2022 – January 2023',
-    description: 'SEO fundamentals, on-page optimization, content structure, and core WordPress workflows.',
-    skills: ['SEO', 'On-Page Optimization', 'WordPress Core']
+    "role": "Web Developer Intern",
+    "company": "XPACE Technologies (Pvt) Ltd",
+    "location": "Karachi",
+    "period": "May 2024 – Jul 2024",
+    "description": "I worked across Laravel endpoints, MySQL data models and responsive interfaces."
+  },
+  {
+    "role": "WordPress Developer Intern",
+    "company": "BrandSoft Solutions",
+    "location": "Karachi",
+    "period": "Oct 2023 – Feb 2024",
+    "description": "I customised WooCommerce flows, fixed theme issues and built a staff certificate plugin."
+  },
+  {
+    "role": "SEO & WordPress Intern",
+    "company": "DigiSkills.pk",
+    "location": "remote",
+    "period": "Nov 2022 – Jan 2023",
+    "description": "I worked on WordPress content structure and on-page search optimisation."
   }
 ];
 
@@ -123,13 +101,13 @@ export const projects = [
   // ── Featured flagship work ──────────────────────────────────────────────
   {
     id: 'n8n-workflow-hub',
-    title: 'Production n8n Workflow Hub',
-    subtitle: '81+ deployed automation pipelines',
+    title: 'Reporting automation at Decotechs',
+    subtitle: 'Reporting, alerts and integrations',
     category: 'AI & Automation',
     status: 'local',
     featured: true,
     role: 'Automation architecture & delivery',
-    summary: 'A production library of 81+ n8n pipelines connecting LLMs, scrapers, databases, CRMs and messaging platforms. Built while working as an n8n Automation Engineer at Decotechs.',
+    summary: 'I delivered 81+ workflows across n8n and Make at Decotechs. Sixteen examples are available here to explore, including the reporting pipeline.',
     highlights: [
       '81+ workflows shipped across lead capture, content, scraping and reporting',
       'Patterns for retries, error branches and idempotent re-runs',
@@ -144,25 +122,26 @@ export const projects = [
   },
   {
     id: 'chef-academy',
-    verified: '2026-11-02',
     title: 'Chef Academy of London & Online',
     subtitle: 'WordPress build + 6-language Joomla → WordPress migration',
     category: 'WordPress & CMS',
     status: 'live',
+    verified: '2026-12-20',
     featured: true,
     role: 'Lead WordPress & migration engineer (freelance)',
-    summary: 'UK culinary academy. I build and maintain chefacademyonline.co.uk on WordPress (live) and lead the migration of chefacademyoflondon.com from legacy Joomla to WordPress across six languages (in staging until launch).',
+    summary: 'I led the London academy’s migration from Joomla to WordPress in six languages. I also built the enrolment plugin and maintain the separate online learning site.',
     highlights: [
-      '3,474 legacy URLs mapped to 301 redirects to keep search rankings',
-      '6 languages with Polylang Pro; 26 cross-language routing and taxonomy conflicts fixed',
+      '3,474 legacy URLs mapped to 301 redirects',
+      '6 languages with Polylang Pro and 26 cross-language routing and taxonomy conflicts fixed',
       '72 Stripe payment links audited and re-mapped for enrolment deposits',
       'Custom course-booking plugin: intake dates, waitlists and enrolment forms'
     ],
     tech: ['WordPress', 'WooCommerce', 'Polylang Pro', 'Stripe', 'PHP', 'Elementor'],
-    image: 'assets/images/chefacademyonline.webp',
-    link: 'https://www.chefacademyonline.co.uk/',
-    linkLabel: 'Visit live site',
-    gallery: []
+    image: 'assets/images/course-london.webp',
+    thumb: 'assets/images/thumbs/chefacademyonline.webp',
+    link: 'https://www.chefacademyoflondon.com/en/course/professional-chef-course/',
+    linkLabel: 'View London course',
+    gallery: [{ src: 'assets/images/chefacademyonline.webp', caption: 'Online academy' }, { src: 'assets/images/chef-academy-booking.webp', caption: 'Booking plugin' }]
   },
   {
     id: 'commander-safeguard',
@@ -190,11 +169,11 @@ export const projects = [
   },
   {
     id: 'skl-watches',
-    verified: '2026-12-02',
     title: 'SKL Luxury Watches',
     subtitle: 'Luxury watch store on WordPress + WooCommerce',
     category: 'WordPress & CMS',
     status: 'live',
+    verified: '2026-12-20',
     featured: true,
     role: 'WordPress & WooCommerce development',
     summary: 'A luxury watch storefront built on WordPress and WooCommerce with Elementor, designed around large product imagery and a restrained buying flow.',
@@ -211,9 +190,10 @@ export const projects = [
     subtitle: 'Dynamic QR campaigns with live attribution',
     category: 'Full-Stack & Apps',
     status: 'staging',
+    verified: '2026-12-20',
     featured: true,
     role: 'Full-stack development',
-    summary: 'A SaaS-style platform for dynamic QR campaigns: each code can be re-pointed after printing, and every scan is attributed with device, location and campaign telemetry.',
+    summary: 'I built a Laravel platform for changing QR destinations after printing and tracking scans by campaign.',
     highlights: [
       'Dynamic QR destinations that can change without reprinting',
       'Scan telemetry with per-campaign attribution',
@@ -221,7 +201,7 @@ export const projects = [
     ],
     tech: ['PHP', 'Laravel', 'MySQL', 'JavaScript', 'REST APIs'],
     image: 'assets/images/qrlytics.webp',
-    link: 'http://mediumseagreen-sandpiper-209946.hostingersite.com',
+    link: 'https://mediumseagreen-sandpiper-209946.hostingersite.com/',
     linkLabel: 'Open staging site',
     gallery: []
   },
@@ -231,6 +211,7 @@ export const projects = [
     subtitle: 'East London barbershop and training academy',
     category: 'WordPress & CMS',
     status: 'live',
+    verified: '2026-12-20',
     featured: true,
     role: 'WordPress development',
     summary: 'A barbershop and barbering academy in East London. The site carries two audiences — walk-in clients and students — with course information and bookings alongside the shop.',
@@ -241,39 +222,40 @@ export const projects = [
     ],
     tech: ['WordPress', 'PHP', 'JavaScript', 'ACF'],
     image: 'assets/images/hairforce-1-v1.webp',
-    link: 'https://hairforce-1.co.uk/',
+    link: 'https://hairforce-1.co.uk/training-academy/',
     linkLabel: 'Visit live site',
     gallery: []
   },
   {
     id: 'asl-gesture-interpreter',
     title: 'Real-Time ASL Gesture Interpreter',
-    subtitle: 'Android app translating sign language on-device',
+    subtitle: 'On-device letter recognition for Android',
     category: 'AI & Automation',
     status: 'local',
     featured: true,
     role: 'Computer vision & Android',
-    summary: 'An Android application that reads American Sign Language hand shapes from the camera and translates them in real time, running the recognition pipeline on-device.',
+    summary: 'I built a Kotlin app that recognises individual ASL hand shapes on an Android phone and overlays the predicted letter on the camera view.',
     highlights: [
       'On-device hand tracking and gesture classification',
       'Live camera overlay with recognised letters',
-      'Built with OpenCV and a Kotlin Android app'
+      'CameraX, MediaPipe and TensorFlow Lite in a Kotlin app'
     ],
-    tech: ['Kotlin', 'Android', 'OpenCV', 'Python', 'TensorFlow'],
+    tech: ['Kotlin', 'Android', 'CameraX', 'MediaPipe', 'TensorFlow Lite'],
     image: 'assets/images/asl-gesture-interpreter.webp',
-    link: 'https://github.com/MUHAMMADUSAMA64874',
-    linkLabel: 'View on GitHub',
+    link: '',
+    linkLabel: '',
     gallery: []
   },
   {
     id: 'seaholm',
-    title: 'Seaholm Luxury Watches',
+    title: 'Seaholm Automatic',
     subtitle: 'Shopify storefront and theme system',
     category: 'Shopify & E-Commerce',
     status: 'live',
+    verified: '2026-12-20',
     featured: true,
     role: 'Shopify theme development',
-    summary: 'A luxury watch retailer on Shopify with a custom theme system built around editorial product presentation and a calm, high-contrast shopping flow.',
+    summary: 'I developed Shopify sections and templates for a watch retailer. Product photography and specifications had to work on both collection pages and individual product pages.',
     highlights: [
       'Custom Shopify sections and product templates',
       'Editorial layouts for collections and featured pieces',
@@ -288,14 +270,14 @@ export const projects = [
   },
   {
     id: 'equinix-edge',
-    verified: '2026-11-02',
-    title: 'EQUESSYS — Data Center Infrastructure Website',
+    title: 'EQUESSYS power calculator',
     subtitle: 'React + Vite marketing site with a power calculator',
     category: 'Full-Stack & Apps',
     status: 'live',
+    verified: '2026-12-20',
     featured: true,
     role: 'Front-end development',
-    summary: 'Corporate website for EQUESSYS, a data-centre infrastructure and technology services company: multi-section React build with service mega-menus, project showcases, a data-centre power calculator, light/dark theme and a consent banner.',
+    summary: 'I built the React interface for a data centre planning tool, along with service navigation, regional controls and project pages for EQUESSYS.',
     highlights: [
       'Single-page React app built with Vite, deployed as a static bundle',
       'Interactive data-centre power / rack calculator',
@@ -303,19 +285,19 @@ export const projects = [
     ],
     tech: ['React', 'Vite', 'JavaScript', 'CSS'],
     image: 'assets/images/equinix.webp',
-    link: 'https://equessys.com/',
-    linkLabel: 'Visit live site'
+    link: 'https://equessys.com/tools',
+    linkLabel: 'Open calculator'
   },
 
   // ── WordPress & CMS ─────────────────────────────────────────────────────
   {
     id: 'cut-and-taste-lv',
-    verified: '2026-11-02',
     title: 'Cut and Taste LV',
     category: 'WordPress & CMS',
     status: 'live',
-    role: 'WordPress development',
-    summary: 'Food and catering brand site with a custom WordPress build and menu-led layouts.',
+    verified: '2026-12-20',
+    role: 'Website development',
+    summary: 'Food and catering brand site with custom layouts and menu-led layouts.',
     tech: ['Squarespace', 'CSS', 'Content design'],
     image: 'assets/images/cutandtastelv.webp',
     link: 'https://www.cutandtastelv.com/',
@@ -323,12 +305,12 @@ export const projects = [
   },
   {
     id: 'old-money',
-    verified: '2026-11-02',
     title: 'Old Money',
     category: 'Shopify & E-Commerce',
     status: 'live',
-    role: 'WordPress development',
-    summary: 'Fashion retail site built on a custom WordPress theme with editorial collection pages.',
+    verified: '2026-12-20',
+    role: 'Website development',
+    summary: 'Fashion retail site with editorial collection pages.',
     tech: ['Shopify', 'Liquid', 'CSS'],
     image: 'assets/images/oldmoney.webp',
     link: 'https://old-money.com/',
@@ -336,11 +318,11 @@ export const projects = [
   },
   {
     id: 'varsovia-moda',
-    verified: '2026-11-02',
     title: 'Varsovia Moda',
     category: 'Shopify & E-Commerce',
     status: 'live',
-    role: 'WordPress development',
+    verified: '2026-12-20',
+    role: 'Website development',
     summary: 'Womenswear label storefront. Now served from its current domain after a migration.',
     tech: ['Shopify', 'Liquid', 'CSS'],
     image: 'assets/images/varsoviamoda.webp',
@@ -349,11 +331,11 @@ export const projects = [
   },
   {
     id: 'bellarosa-mode',
-    verified: '2026-11-02',
     title: 'Bellarosa Mode',
     category: 'Shopify & E-Commerce',
     status: 'live',
-    role: 'WordPress development',
+    verified: '2026-12-20',
+    role: 'Website development',
     summary: 'Fashion storefront with a custom theme and product-led landing pages.',
     tech: ['Shopify', 'Liquid', 'CSS'],
     image: 'assets/images/bellarosa.webp',
@@ -364,32 +346,38 @@ export const projects = [
     id: 'editing-dock',
     title: 'Editing Dock',
     category: 'WordPress & CMS',
-    status: 'live',
+    status: 'down',
+    statusNote: 'The public site returned a server error.',
+    verified: '2026-12-20',
     role: 'WordPress development',
     summary: 'Video editing studio site with service packages and a conversion-focused landing page.',
     tech: ['WordPress', 'PHP', 'JavaScript'],
     image: 'assets/images/editingdock.webp',
-    link: 'https://editing-dock.com/',
-    linkLabel: 'Visit live site'
+    previousUrl: 'https://editing-dock.com/',
+    link: '',
+    linkLabel: ''
   },
   {
     id: 'anchor-energy-partners',
-    verified: '2026-11-02',
     title: 'Anchor Energy Partners',
     category: 'Full-Stack & Apps',
-    status: 'live',
-    role: 'WordPress development',
+    status: 'preview',
+    statusNote: 'The public link could not be verified during the last check.',
+    verified: '2026-12-20',
+    role: 'Website development',
     summary: 'Energy investment firm site with a corporate content structure and deal-focused pages.',
     tech: ['Custom build', 'HTML', 'CSS', 'JavaScript', 'PHP'],
     image: 'assets/images/anchorenergy.webp',
-    link: 'https://www.anchorenergypartners.com/',
-    linkLabel: 'Visit live site'
+    previousUrl: 'https://www.anchorenergypartners.com/',
+    link: '',
+    linkLabel: ''
   },
   {
     id: 'kinfolk',
     title: 'Kinfolk',
     category: 'WordPress & CMS',
     status: 'live',
+    verified: '2026-12-20',
     role: 'WordPress development',
     summary: 'Editorial lifestyle publication build with long-form article templates.',
     tech: ['WordPress', 'PHP', 'JavaScript'],
@@ -403,7 +391,7 @@ export const projects = [
     title: 'SM Plastic Industries',
     category: 'Shopify & E-Commerce',
     status: 'down',
-    role: 'WordPress development',
+    role: 'Website development',
     summary: 'Shopify storefront for a plastics manufacturer. The store is currently closed — Shopify shows "Store unavailable".',
     tech: ['Shopify', 'Liquid'],
     image: 'assets/images/smplasticindustries.webp',
@@ -415,6 +403,7 @@ export const projects = [
     title: 'Ideales Wasser',
     category: 'WordPress & CMS',
     status: 'live',
+    verified: '2026-12-20',
     role: 'WordPress development',
     summary: 'Water treatment company site, now live on its rebranded domain.',
     tech: ['WordPress', 'PHP'],
@@ -424,12 +413,12 @@ export const projects = [
   },
   {
     id: 'home-sweet-linens',
-    verified: '2026-11-02',
     title: 'Home Sweet Linens',
     category: 'Shopify & E-Commerce',
     status: 'live',
-    role: 'WordPress development',
-    summary: 'Home textiles storefront with a WooCommerce product catalogue.',
+    verified: '2026-12-20',
+    role: 'Website development',
+    summary: 'Home textiles storefront with a product catalogue.',
     tech: ['Shopify', 'Liquid', 'CSS'],
     image: 'assets/images/homesweetlinens.webp',
     link: 'https://homesweetlinens.com/',
@@ -437,11 +426,11 @@ export const projects = [
   },
   {
     id: 'sow-fertility',
-    verified: '2026-11-02',
     title: 'Sow Fertility',
     category: 'WordPress & CMS',
     status: 'live',
-    role: 'WordPress development',
+    verified: '2026-12-20',
+    role: 'Website development',
     summary: 'Fertility clinic site with treatment pages and appointment enquiries.',
     tech: ['Webflow', 'CSS', 'Interactions'],
     image: 'assets/images/sowfertility.webp',
@@ -453,6 +442,7 @@ export const projects = [
     title: 'JDC Welfare',
     category: 'WordPress & CMS',
     status: 'live',
+    verified: '2026-12-20',
     role: 'WordPress development',
     summary: 'Welfare organisation site with donation-focused content and campaign pages.',
     tech: ['WordPress', 'PHP'],
@@ -465,6 +455,7 @@ export const projects = [
     title: 'Rogue Logics',
     category: 'WordPress & CMS',
     status: 'live',
+    verified: '2026-12-20',
     role: 'WordPress development',
     summary: 'Technology consultancy site with service and case-study sections.',
     tech: ['WordPress', 'PHP', 'JavaScript'],
@@ -474,11 +465,11 @@ export const projects = [
   },
   {
     id: 'dawate-islami-usa',
-    verified: '2026-11-02',
     title: 'Dawate Islami USA',
     category: 'Full-Stack & Apps',
     status: 'live',
-    role: 'WordPress development',
+    verified: '2026-12-20',
+    role: 'Website development',
     summary: 'Large multi-section organisation site with events, media and donation content.',
     tech: ['Next.js', 'React', 'Node.js'],
     image: 'assets/images/dawateislamiusa.webp',
@@ -490,6 +481,7 @@ export const projects = [
     title: 'Zini Technologies',
     category: 'WordPress & CMS',
     status: 'live',
+    verified: '2026-12-20',
     role: 'WordPress development',
     summary: 'Software services company site with service pages and lead capture.',
     tech: ['WordPress', 'PHP'],
@@ -502,6 +494,7 @@ export const projects = [
     title: 'Flint Rock Suites',
     category: 'WordPress & CMS',
     status: 'live',
+    verified: '2026-12-20',
     role: 'WordPress development',
     summary: 'Hospitality and short-stay accommodation site with room listings and enquiries.',
     tech: ['WordPress', 'PHP', 'ACF'],
@@ -511,10 +504,10 @@ export const projects = [
   },
   {
     id: 'noveha',
-    verified: '2026-11-02',
     title: 'Noveha',
     category: 'WordPress & CMS',
     status: 'live',
+    verified: '2026-12-20',
     role: 'WordPress development',
     summary: 'Brand and product site built on a custom WordPress theme.',
     tech: ['WordPress', 'WooCommerce', 'Elementor', 'PHP'],
@@ -527,6 +520,7 @@ export const projects = [
     title: 'Heaven Dream Homes',
     category: 'WordPress & CMS',
     status: 'live',
+    verified: '2026-12-20',
     role: 'WordPress development',
     summary: 'Real estate site with property listings and enquiry forms.',
     tech: ['WordPress', 'PHP', 'ACF'],
@@ -536,11 +530,11 @@ export const projects = [
   },
   {
     id: 'solidifyy',
-    verified: '2026-11-02',
     title: 'Solidifyy',
     category: 'Full-Stack & Apps',
     status: 'live',
-    role: 'WordPress development',
+    verified: '2026-12-20',
+    role: 'Website development',
     summary: 'Business services site with a custom theme and conversion-focused landing pages.',
     tech: ['Custom build', 'HTML', 'CSS', 'JavaScript', 'PHP'],
     image: 'assets/images/solidifyy.webp',
@@ -551,19 +545,23 @@ export const projects = [
     id: 'the-texas-consultancy',
     title: 'The Texas Consultancy',
     category: 'WordPress & CMS',
-    status: 'live',
+    status: 'down',
+    statusNote: 'The domain registration expired.',
+    verified: '2026-12-20',
     role: 'WordPress development',
     summary: 'Consultancy site with service structure and lead-generation pages.',
     tech: ['WordPress', 'PHP'],
     image: 'assets/images/thetexasconsultancy.webp',
-    link: 'https://thetexasconsultancy.com/',
-    linkLabel: 'Visit live site'
+    previousUrl: 'https://thetexasconsultancy.com/',
+    link: '',
+    linkLabel: ''
   },
   {
     id: 'footy-vision',
     title: 'Footy Vision',
     category: 'WordPress & CMS',
     status: 'live',
+    verified: '2026-12-20',
     role: 'WordPress development',
     summary: 'Football media site with article templates and video-led content.',
     tech: ['WordPress', 'PHP', 'JavaScript'],
@@ -575,19 +573,23 @@ export const projects = [
     id: 'aerovex-systems',
     title: 'Aerovex Systems',
     category: 'WordPress & CMS',
-    status: 'live',
+    status: 'preview',
+    statusNote: 'The site required browser verification during the last check.',
+    verified: '2026-12-20',
     role: 'WordPress development',
     summary: 'Engineering and systems company site with product and capability pages.',
     tech: ['WordPress', 'PHP'],
     image: 'assets/images/aerovexsystems.webp',
-    link: 'https://aerovexsystems.com/',
-    linkLabel: 'Visit live site'
+    previousUrl: 'https://aerovexsystems.com/',
+    link: '',
+    linkLabel: ''
   },
   {
     id: 'codencoders',
     title: 'Codencoders Digital Agency',
     category: 'WordPress & CMS',
     status: 'live',
+    verified: '2026-12-20',
     role: 'WordPress development',
     summary: 'Digital agency site with services, work and contact flows.',
     tech: ['WordPress', 'PHP', 'JavaScript'],
@@ -600,6 +602,7 @@ export const projects = [
     title: 'Avizone Tech Software House',
     category: 'WordPress & CMS',
     status: 'live',
+    verified: '2026-12-20',
     role: 'WordPress development',
     summary: 'Software house site with service pages, portfolio and enquiry forms.',
     tech: ['WordPress', 'PHP'],
@@ -609,10 +612,10 @@ export const projects = [
   },
   {
     id: 'technosol',
-    verified: '2026-12-08',
     title: 'Technosol Pvt Ltd',
     category: 'WordPress & CMS',
     status: 'live',
+    verified: '2026-12-20',
     role: 'WordPress development',
     summary: 'Corporate technology and marketing site presenting Technosol’s infrastructure, surveillance, client computing, and business solutions.',
     tech: ['WordPress', 'PHP', 'JavaScript'],
@@ -626,6 +629,7 @@ export const projects = [
     title: 'The Quantum North',
     category: 'WordPress & CMS',
     status: 'live',
+    verified: '2026-12-20',
     role: 'WordPress development',
     summary: 'Global exporter site with product categories and international enquiry flows.',
     tech: ['WordPress', 'WooCommerce', 'PHP'],
@@ -664,6 +668,7 @@ export const projects = [
     title: 'Honeydew',
     category: 'WordPress & CMS',
     status: 'staging',
+    verified: '2026-12-20',
     role: 'WordPress development',
     summary: 'Client build on a temporary Hostinger preview domain, kept for review.',
     tech: ['WordPress', 'PHP'],
@@ -676,6 +681,7 @@ export const projects = [
     title: 'The Pastel Papers',
     category: 'WordPress & CMS',
     status: 'staging',
+    verified: '2026-12-20',
     role: 'WordPress development',
     summary: 'Stationery and paper goods storefront on a staging domain.',
     tech: ['WordPress', 'WooCommerce', 'PHP'],
@@ -688,8 +694,9 @@ export const projects = [
     title: 'Creative Ins',
     category: 'WordPress & CMS',
     status: 'staging',
+    verified: '2026-12-20',
     role: 'WordPress development',
-    summary: 'Creative studio build on a staging domain. The original preview link used a parenthesised path that returns 404, so the card points at the staging root.',
+    summary: 'Creative studio site with service pages, project samples and a case study archive.',
     tech: ['WordPress', 'PHP'],
     image: 'assets/images/creativeins.webp',
     link: 'https://darkseagreen-wallaby-778198.hostingersite.com/',
@@ -699,10 +706,10 @@ export const projects = [
   // ── Shopify & E-Commerce ────────────────────────────────────────────────
   {
     id: 'hush-puppies-sandals',
-    verified: '2026-11-02',
     title: 'Hush Puppies Sandals Store',
     category: 'WordPress & CMS',
     status: 'staging',
+    verified: '2026-12-20',
     role: 'Shopify theme development',
     summary: 'Footwear storefront built on Shopify, currently on a staging domain.',
     tech: ['WordPress', 'WooCommerce', 'Elementor', 'PHP'],
@@ -712,10 +719,10 @@ export const projects = [
   },
   {
     id: 'retrograde-bbq',
-    verified: '2026-11-02',
     title: 'Retrograde BBQ & Brewery',
     category: 'WordPress & CMS',
     status: 'staging',
+    verified: '2026-12-20',
     role: 'Shopify theme development',
     summary: 'Restaurant and brewery storefront on a staging domain.',
     tech: ['WordPress', 'WooCommerce', 'Elementor', 'PHP'],
@@ -725,10 +732,10 @@ export const projects = [
   },
   {
     id: 'inyourpostcode',
-    verified: '2026-11-02',
     title: 'InYourPostcode Custom Apparel',
     category: 'WordPress & CMS',
     status: 'live',
+    verified: '2026-12-20',
     role: 'Shopify theme development',
     summary: 'Custom apparel store with print-on-demand style product flows.',
     tech: ['WordPress', 'WooCommerce', 'Elementor', 'PHP'],
@@ -738,10 +745,10 @@ export const projects = [
   },
   {
     id: 'fatima-shehzad',
-    verified: '2026-11-02',
     title: 'Fatima Shehzad Luxury Pret',
     category: 'WordPress & CMS',
     status: 'live',
+    verified: '2026-12-20',
     role: 'Shopify theme development',
     summary: 'Luxury pret fashion store with collection-led merchandising.',
     tech: ['WordPress', 'WooCommerce', 'Elementor', 'PHP'],
@@ -791,8 +798,8 @@ export const projects = [
     ],
     tech: ['Three.js', 'GSAP', 'Ollama', 'JavaScript'],
     image: 'assets/images/ollama-character.webp',
-    link: 'https://github.com/MUHAMMADUSAMA64874',
-    linkLabel: 'View on GitHub'
+    link: '',
+    linkLabel: ''
   },
   {
     id: 'website-crawler',
@@ -808,15 +815,15 @@ export const projects = [
     ],
     tech: ['Playwright', 'Node.js', 'JavaScript'],
     image: 'assets/images/website-crawler.webp',
-    link: 'https://github.com/MUHAMMADUSAMA64874',
-    linkLabel: 'View on GitHub'
+    link: '',
+    linkLabel: ''
   },
   {
     id: 'ovelo-theme',
     title: 'OVELO Coffee',
     category: 'Shopify & E-Commerce',
     status: 'staging',
-    verified: '2026-12-19',
+    verified: '2026-12-20',
     role: 'Shopify theme development',
     summary: 'I built a Shopify storefront for a portable espresso kit. Customers can see the machine in use, check what comes in the bundle and browse the accessories separately.',
     highlights: [
@@ -1065,13 +1072,16 @@ export const projects = [
     id: 'wordpress-lms',
     title: 'WordPress LMS Course Site',
     category: 'Frontend Practice',
-    status: 'live',
+    status: 'preview',
+    statusNote: 'The original practice site could not be verified.',
+    verified: '2026-12-20',
     role: 'WordPress & Python tooling',
     summary: 'A learning-management site with course listings, built with Python tooling and WordPress.',
     tech: ['WordPress', 'Python', 'PHP'],
     image: 'assets/images/lms.webp',
-    link: 'http://bestcourses.42web.io/?i=1',
-    linkLabel: 'Visit live site'
+    previousUrl: 'http://bestcourses.42web.io/?i=1',
+    link: '',
+    linkLabel: ''
   },
 
   // ── Verified credentials ────────────────────────────────────────────────
@@ -1295,10 +1305,10 @@ export const projects = [
   },
   {
     id: 'snugglebug',
-    verified: '2026-11-01',
     title: 'Snugglebug',
     category: 'Shopify & E-Commerce',
     status: 'live',
+    verified: '2026-12-20',
     role: 'Shopify development (Codencoder)',
     summary: 'Baby clothing storefront on Shopify with seasonal collections and sale campaigns.',
     tech: ['Shopify', 'Liquid', 'CSS'],
@@ -1308,10 +1318,10 @@ export const projects = [
   },
   {
     id: 'copa-system',
-    verified: '2026-11-02',
     title: 'Copa System',
     category: 'Full-Stack & Apps',
     status: 'live',
+    verified: '2026-12-20',
     role: 'Web development (Codencoders)',
     summary: 'Medical AV integration company site with service pages and a lead-capture quote form.',
     tech: ['Custom build', 'HTML', 'CSS', 'JavaScript', 'PHP'],
@@ -1321,10 +1331,10 @@ export const projects = [
   },
   {
     id: 'accretive-wm',
-    verified: '2026-11-02',
     title: 'Accretive Wealth Management',
     category: 'Full-Stack & Apps',
     status: 'live',
+    verified: '2026-12-20',
     role: 'Web development (Codencoders)',
     summary: 'Canary Wharf wealth management firm — regulated financial services site with consultation booking.',
     tech: ['Custom build', 'HTML', 'CSS', 'JavaScript', 'PHP'],
@@ -1334,10 +1344,10 @@ export const projects = [
   },
   {
     id: 'whoopba',
-    verified: '2026-11-01',
     title: 'Whoopba',
     category: 'WordPress & CMS',
     status: 'live',
+    verified: '2026-12-20',
     role: 'WordPress development (Codencoder)',
     summary: 'Marketing site for a white-label staffing and recruitment app platform, with product tours and demo booking.',
     tech: ['WordPress', 'PHP', 'JavaScript'],
@@ -1347,10 +1357,10 @@ export const projects = [
   },
   {
     id: 'airavizone',
-    verified: '2026-11-02',
     title: 'Air Avizone',
     category: 'Full-Stack & Apps',
     status: 'live',
+    verified: '2026-12-20',
     role: 'Web development (Codencoders)',
     summary: 'Corporate jet charter and aviation services site with service catalogue and enquiry flow.',
     tech: ['Custom build', 'HTML', 'CSS', 'JavaScript', 'PHP'],
@@ -1393,15 +1403,6 @@ export const languages = [
   { name: 'Urdu', level: 'Native' }
 ];
 
-// Selected production automations (from the CV). Shown on the home page.
-export const workflows = [
-  { title: 'Monthly SEO reporting engine', impact: 'Saves 15–20 h / month', body: 'Pulls DataForSEO + Sheets metrics, a local Llama 3.2 model writes the trend analysis, then 15+ Google Slides are generated, exported to PDF and emailed to clients.', stack: ['n8n', 'Ollama', 'Slides API', 'Gmail'] },
-  { title: 'WordPress auto-publisher & social syndication', impact: 'Saves 10–15 h / week', body: 'Every 2 hours: reads the editorial calendar, drafts SEO articles with OpenAI, publishes via the WP REST API and syndicates to Facebook, X and LinkedIn.', stack: ['n8n', 'OpenAI', 'WP REST', 'Meta Graph'] },
-  { title: 'SERP rank tracker with anomaly alerts', impact: 'Hundreds of keywords daily', body: 'Batches keyword checks to DataForSEO at 1 AM UTC, flags ±3 position moves and pushes webhook alerts while logging history to Sheets.', stack: ['n8n', 'DataForSEO', 'Webhooks'] },
-  { title: 'WhatsApp helpdesk bot', impact: '100% automated triage', body: 'Authenticates inbound users against MongoDB, matches their organisation role and routes the ticket to the right support person with an instant reply.', stack: ['n8n', 'MongoDB', 'WhatsApp API'] },
-  { title: 'Multi-agent invoice intelligence', impact: '>90% confidence gating', body: 'Drive-triggered: parallel Gemini agents extract structured JSON from PDFs, and only records above the confidence threshold land in Sheets.', stack: ['n8n', 'Gemini 2.5', 'Drive API'] }
-];
-
 export const categories = [
   'WordPress & CMS',
   'Shopify & E-Commerce',
@@ -1426,5 +1427,6 @@ export const projectStats = {
   staging: projects.filter(p => p.status === 'staging').length,
   local: projects.filter(p => p.status === 'local').length,
   archive: projects.filter(p => p.status === 'archive').length,
+  preview: projects.filter(p => p.status === 'preview').length,
   down: projects.filter(p => p.status === 'down').length
 };

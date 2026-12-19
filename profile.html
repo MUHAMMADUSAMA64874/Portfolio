@@ -1,254 +1,75 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; form-action 'none'; upgrade-insecure-requests">
-  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
-  <meta name="description" content="Muhammad Usama — complete full-stack, WordPress and AI automation profile.">
-  <meta name="robots" content="index, follow">
-  <title>Muhammad Usama | Complete Profile & CV</title>
-  <link rel="icon" href="./assets/favicon.png" type="image/png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-  <link rel="stylesheet" href="./css/profile.css?v=20260723-3">
-  <link rel="stylesheet" href="./css/companies.css?v=20260723-1">
-  <link rel="stylesheet" href="./css/developer-motion.css?v=20260723-1">
-  <link rel="stylesheet" href="./css/scroll-enhancements.css?v=20261027-1">
-  <link rel="stylesheet" href="./css/chrome.css?v=20261102">
-  <link rel="stylesheet" href="./css/profile-theme.css?v=20261102">
-  <script src="./js/theme-init.js?v=20261102"></script>
+  <title>Profile and engineering experience — Muhammad Usama</title>
+  <meta name="description" content="My engineering work on multilingual platforms, enrolment systems, Shopify stores and workflow automation since January 2021.">
+  <link rel="canonical" href="https://muhammadusama64874.github.io/Portfolio/profile.html">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Muhammad Usama — Full-Stack Developer">
+  <meta property="og:image" content="https://muhammadusama64874.github.io/Portfolio/assets/images/usama-preview.png">
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <script src="./js/theme-init.js?v=20261220"></script>
+  <link rel="stylesheet" href="./css/chrome.css?v=20261220">
+  <link rel="stylesheet" href="./css/site.css?v=20261220">
+  <link rel="stylesheet" href="./css/profile.css?v=20261220">
   <script src="./js/protect.js?v=20261103" defer></script>
+  <script type="module" src="./js/page-profile.js?v=20261220"></script>
 </head>
-<body>
-  <main>
-    <section class="profile-hero" id="story">
-      <div class="hero-copy reveal">
-        <p class="eyebrow"><span></span> Available for selected projects</p>
-        <h1>Engineering useful systems, <em>not just screens.</em></h1>
-        <p class="lead">I’m Muhammad Usama, a Full-Stack & Automation Engineer in Karachi. I connect thoughtful interfaces, dependable backends and AI automation into systems businesses can actually use.</p>
-        <div class="hero-buttons">
-          <a class="primary-action" href="#cv">Read my CV <span>↓</span></a>
-          <button class="secondary-action" data-open-contact>Let’s work together <span>↗</span></button>
-        </div>
-        <div class="quick-stats">
-          <div><strong>4+</strong><span>Years building</span></div>
-          <div><strong>58</strong><span>Public repositories</span></div>
-          <div><strong>90</strong><span>Projects shipped</span></div>
-        </div>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main id="main">
+    <section id="story" class="wrap profile-hero">
+      <div>
+        <p class="availability"><span></span>Karachi · Available for work</p>
+        <h1>Muhammad<br>Usama<span class="period">.</span></h1>
+        <p class="role">Senior Full-Stack Developer</p>
+        <div class="actions"><a class="button primary" href="./cv.html">View CV <svg aria-hidden="true"><use href="./assets/icons.svg#up-right"/></svg></a>
+          <a class="button outline" href="./index.html#contact">Get in touch</a></div>
       </div>
-
-      <div class="portrait-stage reveal">
-        <div class="portrait-orbit orbit-one"></div><div class="portrait-orbit orbit-two"></div>
-        <figure class="portrait-card">
-          <img src="./assets/images/my-avatar1.webp" alt="Muhammad Usama" width="520" height="520">
-          <figcaption><span>MU</span><p><strong>Muhammad Usama</strong><small>Karachi, Pakistan</small></p></figcaption>
-        </figure>
-        <div class="lottie-card" aria-label="Animated developer at a laptop">
-          <div class="developer-motion" aria-hidden="true">
-            <svg viewBox="0 0 240 180" role="img">
-              <circle class="dev-head" cx="120" cy="45" r="24"/>
-              <path class="dev-hair" d="M96 43c1-25 43-34 51-5-9-7-16-11-27-10-10 1-16 8-24 15Z"/>
-              <path class="dev-body" d="M78 119c3-34 20-51 42-51s39 17 42 51Z"/>
-              <path class="dev-arm dev-arm-left" d="M92 87 60 118"/>
-              <path class="dev-arm dev-arm-right" d="m149 87 29 31"/>
-              <rect class="dev-screen" x="62" y="104" width="116" height="61" rx="8"/>
-              <path class="dev-code" d="m103 126-11 8 11 8m34-16 11 8-11 8m-17-21-8 27"/>
-              <path class="dev-base" d="M48 165h144"/>
-              <circle class="dev-spark spark-one" cx="49" cy="45" r="5"/>
-              <circle class="dev-spark spark-two" cx="190" cy="69" r="4"/>
-            </svg>
-          </div>
-          <p>Always building <span class="live-dot"></span></p>
+      <img src="./assets/images/my-avatar1.webp" alt="Muhammad Usama" width="360" height="360">
+    </section>
+    <section class="wrap block" aria-labelledby="engineering">
+      <div class="section-top"><h2 id="engineering"><svg aria-hidden="true"><use href="./assets/icons.svg#star"/></svg>How I work</h2></div>
+      <div class="about-grid">
+        <div class="longform">
+          <p>I started taking on client work in January 2021. Working directly with the people who run a business shapes the questions I ask before I write code.</p>
+          <p>At <a href="./index.html#project-chef-academy">Chef Academy</a>, one of those questions was what happens when a class fills up. I tied each application to an intake date, added a waitlist and gave staff a way to see when demand warranted another intake.</p>
+          <p>At Decotechs I delivered 81+ automation workflows. For <a href="./n8n-hub.html">monthly reporting</a>, I kept the calculations in code and used a local language model for analysis. The workflow also archives the report and logs delivery.</p>
+          <p>Today I work across client websites and automation at Codencoders. I’m interested in roles where I can take responsibility for the interface, the API and the data behind both.</p>
+        </div>
+        <div>
+          <div id="skills"></div>
+          <div class="skill"><h3>Education</h3><p>BS Computer Science, KIET<br>2022 – 2026 · CGPA 3.23 / 4.00<br><br>HSC Pre-Engineering, Fazaia Degree College · 2018 – 2019</p></div>
+          <div class="skill"><h3>Languages</h3><p>Urdu and English</p></div>
         </div>
       </div>
     </section>
-
-    <section class="technology-strip" aria-label="Technologies I work with">
-      <div class="strip-heading"><span>Toolkit</span><p>Technologies I’ve shipped with</p></div>
-      <div class="logo-marquee"><div class="logo-track">
-        <div class="tech-sticker"><i class="devicon-php-plain colored"></i><span>PHP</span></div>
-        <div class="tech-sticker"><i class="devicon-laravel-original colored"></i><span>Laravel</span></div>
-        <div class="tech-sticker"><i class="devicon-javascript-plain colored"></i><span>JavaScript</span></div>
-        <div class="tech-sticker"><i class="devicon-python-plain colored"></i><span>Python</span></div>
-        <div class="tech-sticker"><i class="devicon-wordpress-plain colored"></i><span>WordPress</span></div>
-        <div class="tech-sticker"><i class="devicon-react-original colored"></i><span>React</span></div>
-        <div class="tech-sticker"><i class="devicon-mysql-original colored"></i><span>MySQL</span></div>
-        <div class="tech-sticker"><i class="devicon-firebase-plain colored"></i><span>Firebase</span></div>
-        <div class="tech-sticker"><i class="devicon-opencv-plain colored"></i><span>OpenCV</span></div>
-        <div class="tech-sticker"><i class="devicon-git-plain colored"></i><span>Git</span></div>
-        <div class="tech-sticker custom-logo">n8n<span>Automation</span></div>
-        <div class="tech-sticker custom-logo">AI<span>LLMs</span></div>
-      </div></div>
+    <section class="wrap block" id="experience" aria-labelledby="companies-title">
+      <div class="section-top"><h2 id="companies-title"><svg aria-hidden="true"><use href="./assets/icons.svg#star"/></svg>Experience</h2></div>
+      <div id="timeline"></div>
+      <details><summary>Additional early roles</summary>
+        <p class="earlier">WordPress Developer at CodexCue (May – June 2024) and 10Coders (February – April 2024). Web Development Intern at CodSoft (January 2024).</p>
+      </details>
+      <details id="certifications"><summary>Certifications <span id="cert-count"></span></summary><div id="certs"></div></details>
     </section>
-
-    <section class="companies-section" aria-labelledby="companies-title">
-      <header class="companies-heading reveal">
-        <div><p>Professional journey</p><h2 id="companies-title">Organizations I’ve worked with.</h2></div>
-        <small>Companies and teams that have contributed to my hands-on experience across development, WordPress and digital delivery.</small>
-      </header>
-      <div class="companies-marquee" aria-label="Company logos">
-        <div class="companies-track">
-          <figure class="company-logo"><img src="./assets/images/logo-1-color.webp" width="523" height="510" alt="BrandSoft Solutions logo" loading="lazy" decoding="async"></figure>
-          <figure class="company-logo"><img src="./assets/images/logo-2-color.webp" width="200" height="200" alt="10Coders logo" loading="lazy" decoding="async"></figure>
-          <figure class="company-logo"><img src="./assets/images/logo-3-color.webp" width="200" height="200" alt="XPACE Technologies logo" loading="lazy" decoding="async"></figure>
-          <figure class="company-logo"><img src="./assets/images/logo-4-color.webp" width="200" height="200" alt="CodexCue logo" loading="lazy" decoding="async"></figure>
-          <figure class="company-logo"><img src="./assets/images/logo-5-color.webp" width="200" height="200" alt="CodSoft logo" loading="lazy" decoding="async"></figure>
-          <figure class="company-logo"><img src="./assets/images/logo-6-color.webp" width="200" height="200" alt="Professional partner logo" loading="lazy" decoding="async"></figure>
-          <figure class="company-logo"><img src="./assets/images/logo-7-color.webp" width="200" height="200" alt="DotClick logo" loading="lazy" decoding="async"></figure>
-          <figure class="company-logo"><img src="./assets/images/logo-8-color.webp" width="200" height="200" alt="Diznik logo" loading="lazy" decoding="async"></figure>
-          <figure class="company-logo"><img src="./assets/images/codencoders-logo.svg" width="200" height="90" alt="Codencoders logo" loading="lazy" decoding="async"></figure>
-        </div>
+    <section class="wrap block" id="cv">
+      <h2>Curriculum vitae<span class="period">.</span></h2>
+      <div class="actions">
+        <a class="button primary" href="./Muhammad-Usama-CV.pdf" download>Download CV <svg aria-hidden="true"><use href="./assets/icons.svg#download"/></svg></a>
+        <a class="button outline" href="./cv.html">Print or read online</a>
       </div>
     </section>
-
-    <section class="expertise-section">
-      <header class="section-heading reveal"><p>What I do</p><h2>One engineer.<br>Four connected disciplines.</h2></header>
-      <div class="expertise-grid">
-        <article class="expertise-card reveal">
-          <span>01</span>
-          <div class="expertise-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-          </div>
-          <h3>Full-Stack Systems</h3>
-          <p>Responsive interfaces, REST APIs, scalable backend logic and databases built as one coherent product.</p>
-          <ul><li>PHP 8.x & Laravel</li><li>JavaScript & React</li><li>MySQL & MSSQL</li></ul>
-        </article>
-        <article class="expertise-card reveal">
-          <span>02</span>
-          <div class="expertise-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
-          </div>
-          <h3>AI & n8n Automation</h3>
-          <p>Practical workflows that connect LLMs, business data, scraping tools and third-party platforms.</p>
-          <ul><li>81+ n8n Workflows</li><li>72 Stripe & Webhook Pipelines</li><li>Ollama & Cloud LLMs</li></ul>
-        </article>
-        <article class="expertise-card reveal">
-          <span>03</span>
-          <div class="expertise-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-          </div>
-          <h3>WordPress Engineering</h3>
-          <p>Custom themes, plugins and high-throughput WooCommerce systems without page-builder dependency.</p>
-          <ul><li>Roots Sage & Bedrock</li><li>3,474 Legacy URL Migrations</li><li>Sub-1.4s LCP Performance</li></ul>
-        </article>
-        <article class="expertise-card reveal">
-          <span>04</span>
-          <div class="expertise-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-          </div>
-          <h3>Edge AI & Computer Vision</h3>
-          <p>Real-time edge neural inference, MediaPipe tracking, and structured data analysis pipelines.</p>
-          <ul><li>MediaPipe & TFLite (ASL)</li><li>Android CameraX (<50ms)</li><li>OpenCV & Python</li></ul>
-        </article>
-      </div>
-    </section>
-
-    <section class="experience-section" id="experience">
-      <header class="section-heading reveal"><p>Career journey</p><h2>Experience built<br>in production.</h2></header>
-      <div class="career-layout">
-        <aside class="career-summary reveal"><p>I’ve moved from foundational SEO and WordPress work into full-stack systems and AI automation—while keeping a strong focus on real client delivery.</p><a href="https://www.linkedin.com/in/muhammad-usama-5996bb24b/" target="_blank" rel="noopener noreferrer">View LinkedIn ↗</a></aside>
-        <div class="career-list">
-          <article class="career-item reveal"><time>Feb 2026 — Present</time><div><h3>WordPress Developer</h3><p>Codencoders · Karachi</p><small>Advanced WordPress development, custom functionality and client site delivery.</small></div></article>
-          <article class="career-item featured reveal"><time>Sep 2025 — Feb 2026</time><div><h3>n8n Automation Engineer</h3><p>Decotechs · Karachi</p><small>Designed AI-driven workflows integrating APIs, databases, LLMs, Ollama, scraping, chatbots and social automation.</small></div></article>
-          <article class="career-item reveal"><time>Jul 2024 — Jul 2025</time><div><h3>WordPress Developer</h3><p>Diznik · Karachi</p><small>Custom WordPress sites and client-focused web delivery.</small></div></article>
-          <article class="career-item reveal"><time>May 2024 — Jul 2024</time><div><h3>Web Developer</h3><p>XPACE TECHNOLOGIES (Pvt) Ltd</p><small>Frontend, backend and responsive interface development.</small></div></article>
-          <article class="career-item reveal"><time>May 2024 — Jun 2024</time><div><h3>WordPress Developer</h3><p>CodexCue</p></div></article>
-          <article class="career-item reveal"><time>Feb 2024 — Apr 2024</time><div><h3>WordPress Developer</h3><p>10Coders · Karachi</p></div></article>
-          <article class="career-item reveal"><time>Oct 2023 — Feb 2024</time><div><h3>WordPress Developer</h3><p>BrandSoft Solutions</p></div></article>
-          <article class="career-item reveal"><time>Jan 2024</time><div><h3>Web Development Intern</h3><p>CodSoft · Karachi</p></div></article>
-          <article class="career-item reveal"><time>Nov 2022 — Jan 2023</time><div><h3>SEO Intern & WordPress Developer</h3><p>DigiSkills.pk · Karachi</p></div></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="credentials-section">
-      <div class="education-panel reveal"><p class="panel-label">Education</p><h2>PAF-KIET</h2><p>PAF-Karachi Institute of Economics & Technology</p><time>2022 — 2026 · CGPA 3.23</time><hr><h3>Fazaia Degree College</h3><p>HSC Pre-Engineering · 2018 — 2019</p></div>
-      <div class="certificate-panel reveal"><p class="panel-label">Verified Certifications</p><ol>
-        <li><span>01</span><p>HTML, CSS, & Bootstrap (Udemy UC-46819960-3af4-4e1d-b78e-5178374527b7)</p></li>
-        <li><span>02</span><p>Git, GitHub & Markdown Crash Course (Udemy UC-0021e75c-e501-4c60-9a97-26c693efa7dc)</p></li>
-        <li><span>03</span><p>Building Web Applications in PHP</p></li>
-        <li><span>04</span><p>Python Basics & Automation</p></li>
-        <li><span>05</span><p>Build a Full Website using WordPress & WooCommerce</p></li>
-        <li><span>06</span><p>React.js AI Chatbot with ChatGPT, Gemini & DeepSeek</p></li>
-      </ol></div>
-    </section>
-
-    <section class="cv-section" id="cv">
-      <header class="cv-header reveal"><div><p>Curriculum vitae</p><h2>The complete résumé.</h2></div><div class="cv-actions" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end"><a href="./cv.html">View full CV <span>↗</span></a><a href="./Muhammad-Usama-CV.pdf" download>Download PDF <span>↓</span></a></div></header>
-      <article class="resume-sheet reveal">
-        <header><div><h2>Muhammad<br>Usama</h2><p>Full-Stack WordPress & AI Automation Engineer</p></div><address>Karachi, Pakistan (Remote)<br><a href="mailto:tahir12721@gmail.com">tahir12721@gmail.com</a><br>+92 320 7101485</address></header>
-        <div class="resume-columns">
-          <div class="resume-main">
-            <section>
-              <h3>Professional Profile</h3>
-              <p>Full-Stack Developer & AI Automation Engineer with 4+ years of experience delivering high-throughput web applications, enterprise WordPress systems, autonomous n8n workflows, and edge computer vision models.</p>
-            </section>
-            <section>
-              <h3>Selected Quantified Impact</h3>
-              <ul>
-                <li><strong>Autonomous AI & n8n:</strong> Built 81+ production workflows at Decotechs connecting LLMs, scrapers, databases and messaging bots.</li>
-                <li><strong>Enterprise WordPress & Migration:</strong> Spearheaded Chef Academy UK migration, mapping 3,474 legacy URLs to 301 redirects to protect search rankings, plus 72 Stripe payment links audited.</li>
-                <li><strong>Interactive Web Game Engines:</strong> Developed Commander Safeguard interactive web experience with custom sprite sheet frame animations and multi-channel audio triggers.</li>
-                <li><strong>High-Scale Shopify & E-Commerce:</strong> Engineered custom Shopify Liquid templates and high-throughput WooCommerce checkout platforms (SKL Watches, Hairforce 1).</li>
-                <li><strong>Edge Computer Vision:</strong> Developed an offline Android ASL Gesture Interpreter using CameraX, MediaPipe hand-landmarks, and quantized TFLite (<50ms latency).</li>
-                <li><strong>Multi-Branch Architecture:</strong> Engineered MenuCanvas Suite (centralized POS & kitchen management) with real-time multi-branch sync and WooCommerce bidirectional integration.</li>
-              </ul>
-            </section>
-            <section>
-              <h3>Career History</h3>
-                            <p><strong>Codencoders</strong> — WordPress Developer · 2026–Present</p>
-              <p><strong>Decotechs</strong> — n8n Automation Engineer · 2025–2026</p>
-              <p><strong>Diznik</strong> — WordPress Developer · 2024–2025</p>
-              <p><strong>XPACE Technologies</strong> — Web Developer · 2024</p>
-              <p><strong>BrandSoft Solutions</strong> — WordPress Developer · 2023–2024</p>
-              <p><strong>DigiSkills.pk</strong> — SEO & WordPress Intern · 2022–2023</p>
-            </section>
-          </div>
-          <aside>
-            <section>
-              <h3>Core Stack</h3>
-              <p>PHP 8.x · Laravel · JavaScript (ES6+) · Python · React · WordPress (Sage/Bedrock) · WooCommerce · n8n · MediaPipe · TensorFlow Lite · OpenCV · Firebase · MySQL · MSSQL · Docker · REST/GraphQL · Git</p>
-            </section>
-            <section>
-              <h3>Education</h3>
-              <p><strong>PAF-KIET</strong><br>BS in Computer Science · 2022–2026 · CGPA 3.23</p>
-              <p><strong>Fazaia Degree College</strong><br>HSC Pre-Engineering · 2018–2019</p>
-            </section>
-            <section>
-              <h3>Languages</h3>
-              <p>English (Professional)<br>Urdu (Native)</p>
-            </section>
-          </aside>
-        </div>
-      </article>
-    </section>
-
-    <section class="closing-section">
-      <p class="reveal">Have a system worth building?</p><h2 class="reveal">Let’s turn the complicated<br><em>into something useful.</em></h2><button class="closing-contact reveal" data-open-contact>Contact Muhammad <span>↗</span></button>
+    <section id="contact">
+      <footer class="wrap"><a href="mailto:tahir12721@gmail.com">tahir12721@gmail.com</a><a href="./index.html#contact">Contact options ↗</a><a href="#top">Back to top ↑</a></footer>
     </section>
   </main>
-
-  <footer><p>© 2026 Muhammad Usama</p><a href="./index.html">Back to interactive portfolio ↑</a></footer>
-
-  <div class="contact-modal" id="contact-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="contact-title">
-    <div class="contact-backdrop" data-close-contact></div>
-    <div class="contact-dialog">
-      <button class="modal-close" data-close-contact aria-label="Close contact dialog">×</button>
-      <p class="eyebrow"><span></span> Choose your channel</p><h2 id="contact-title">How should we connect?</h2>
-      <div class="contact-options">
-        <button data-channel="whatsapp"><span class="channel-icon whatsapp-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.84 9.84 0 0 0-8.43 14.91L2.05 22l5.2-1.51A9.95 9.95 0 1 0 12.04 2Zm0 17.9a8 8 0 0 1-4.08-1.12l-.29-.17-3.09.9.92-3-.19-.3a7.93 7.93 0 1 1 6.73 3.69Zm4.37-5.94c-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.92-1.19-.71-.63-1.19-1.42-1.33-1.66-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.47-.39-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.39 1.37.5.58.18 1.1.16 1.51.1.46-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z"/></svg></span><p><strong>WhatsApp</strong><small>Fastest response</small></p><b>↗</b></button>
-        <button data-channel="email"><span class="channel-icon email-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M2 5.5v13h4V9.4L12 14l6-4.6v9.1h4v-13l-10 7.6Z"/><path fill="#34A853" d="M2 5.5 6 8.6v9.9H2Z"/><path fill="#FBBC04" d="M22 5.5 18 8.6v9.9h4Z"/><path fill="#EA4335" d="M2 5.5V4.8C2 3.8 3.2 3.2 4 3.8l8 6.1 8-6.1c.8-.6 2 .0 2 1v.7l-10 7.6Z"/></svg></span><p><strong>Email</strong><small>For project details</small></p><b>↗</b></button>
-        <button data-channel="phone"><span class="channel-icon phone-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79a15.46 15.46 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02Z"/></svg></span><p><strong>Phone</strong><small>See what happens</small></p><b>?</b></button>
-      </div>
-      <div class="channel-animation" id="channel-animation" aria-live="polite"></div>
-    </div>
-  </div>
-
-  <script src="./js/profile.js?v=20261028-1"></script>
-  <script type="module" src="./js/page-profile.js?v=20261102"></script>
+  <dialog id="certificate" aria-label="Certificate preview">
+    <button type="button" class="icon-btn close" aria-label="Close certificate"><svg aria-hidden="true"><use href="./assets/icons.svg#close"/></svg></button>
+    <img alt=""><a class="text-link" target="_blank" rel="noopener">Verify with issuer ↗</a>
+  </dialog>
 </body>
 </html>

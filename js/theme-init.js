@@ -1,7 +1,5 @@
-// Applies the saved / preferred theme before first paint (external so strict CSPs allow it).
-(function () {
-  try {
-    var t = localStorage.getItem('portfolio-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-    document.documentElement.dataset.theme = t;
-  } catch (e) {}
-})();
+// Default to paper. Respect an explicit choice across every portfolio page.
+try {
+  const theme = localStorage.getItem('portfolio-theme');
+  document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light';
+} catch { document.documentElement.dataset.theme = 'light'; }

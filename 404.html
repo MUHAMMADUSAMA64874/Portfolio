@@ -1,35 +1,26 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<!doctype html>
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; frame-src 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="robots" content="noindex">
   <title>Page not found — Muhammad Usama</title>
-  <link rel="icon" href="/Portfolio/assets/favicon.png" type="image/png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/Portfolio/css/chrome.css?v=20261102">
-  <script src="/Portfolio/js/theme-init.js?v=20261102"></script>
-  <style>
-    body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: var(--bg); color: var(--text); font-family: var(--f-body); text-align: center; padding: 24px; }
-    .code { font: 800 clamp(96px, 22vw, 220px)/.85 var(--f-display); letter-spacing: -.06em; color: transparent; -webkit-text-stroke: 1.5px var(--text); }
-    h1 { font: 700 clamp(26px, 4vw, 40px)/1.1 var(--f-display); letter-spacing: -.03em; margin: 18px 0 10px; }
-    p { color: var(--muted); max-width: 420px; margin: 0 auto 28px; }
-    .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-    .btn-ghost { border: 1px solid var(--line-2); }
-  </style>
-  <script src="/Portfolio/js/protect.js?v=20261103" defer></script>
+  <link rel="icon" href="/Portfolio/assets/mark.svg">
+  <script src="/Portfolio/js/theme-init.js?v=20261220"></script>
+  <link rel="stylesheet" href="/Portfolio/css/chrome.css?v=20261220">
+  <link rel="stylesheet" href="/Portfolio/css/site.css?v=20261220">
+  <style>main{display:grid;align-content:center;min-height:100svh;padding-block:40px;max-width:660px}.code{font:600 20px var(--mono);color:var(--link)}h1{font-size:clamp(46px,7vw,90px);text-wrap:balance}.row{display:flex;flex-wrap:wrap;gap:16px;margin-top:26px}</style>
 </head>
 <body>
-  <main>
+  <main class="wrap">
     <div class="code">404</div>
-    <h1>This page wandered off.</h1>
-    <p>The link may be old, or the project moved. Everything I've built is on the home page.</p>
+    <h1>Page not found<span class="period">.</span></h1>
+    <p>The page may have moved. You can find the full list of projects in the archive.</p>
     <div class="row">
-      <a class="btn btn-accent" href="/Portfolio/">Back to the portfolio</a>
-      <a class="btn btn-ghost" href="/Portfolio/#archive">Browse all projects</a>
+      <a class="button primary" href="/Portfolio/">Back to the portfolio</a>
+      <a class="button outline" href="/Portfolio/#archive">Browse all projects</a>
     </div>
   </main>
   <script src="/Portfolio/js/not-found.js?v=20261103"></script>

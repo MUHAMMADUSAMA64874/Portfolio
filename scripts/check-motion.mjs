@@ -1,0 +1,175 @@
+// Test a running local preview. The optional executable override is for local Chromium installations.
+import assert from 'node:assert/strict';
+import { chromium, expect } from 'playwright/test';
+
+const root = new URL('http://127.0.0.1:' + Number(process.env.PORT || 3300) + '/Portfolio/');
+const shell = process.env.PORTFOLIO_BROWSER || undefined;
+
+const cases = [
+  { name: 'desktop', width: 1366 },
+  { name: 'mobile dark', width: 390, dark: true },
+  { name: 'reduced motion', width: 1366, reduced: true },
+  { name: 'WebGL unavailable', width: 1366, noGL: true },
+  { name: 'scripts unavailable', width: 390, noJS: true }
+];
+
+// Preserve actual WebGL output, excluding the animated SVG signature, controls
+// and other layers that could change a screenshot without a new canvas frame.
+const isolate = [
+  '.print { background: #ddd !important }',
+  '.print :not(canvas):not(:has(canvas)) { visibility: hidden !important }',
+  '.print::before, .print::after { content: none !important }'
+].join('\n');
+
+async function compareFrames(page, target, moving, isolated = true) {
+  const capture = () => target.screenshot({ scale: 'css', style: isolated ? isolate : '' });
+  const first = await capture();
+  if (moving) {
+    await expect.poll(async () => !(await capture()).equals(first), {
+      message: 'The playing canvas should render different frames', timeout: 5000
+    }).toBe(true);
+  } else {
+    // Sample across multiple paint cycles to catch throttled render loops.
+    for (let sample = 0; sample < 2; sample++) {
+      await page.evaluate(() => new Promise(resolve => {
+        let remaining = 14;
+        function tick() { if (--remaining) requestAnimationFrame(tick); else resolve(); }
+        requestAnimationFrame(tick);
+      }));
+      assert((await capture()).equals(first), 'A stationary portrait changed between frames');
+    }
+  }
+}
+
+async function checkFallback(print) {
+  // The photo may be an SVG <image> inside the clipped portrait or an HTML image.
+  const photo = print.locator('svg.cutout image');
+  await expect(photo).toBeVisible();
+  assert(await photo.evaluate(async element => {
+    const image = element instanceof HTMLImageElement ? element : new Image();
+    if (image !== element) image.src = element.href.baseVal;
+    await image.decode();
+    return image.naturalWidth > 0 && element.checkVisibility({ opacityProperty: true });
+  }), 'The static portrait should contain a visible, decoded photo');
+}
+
+async function check(browser, scenario) {
+  const { width, dark, reduced, noGL, noJS } = scenario;
+  const context = await browser.newContext({
+    viewport: { width, height: width < 720 ? 844 : 920 },
+    isMobile: width < 720, hasTouch: width < 720,
+    reducedMotion: reduced ? 'reduce' : 'no-preference'
+  });
+  const errors = [];
+  const blocked = new Set();
+  try {
+    const page = await context.newPage();
+    page.setDefaultTimeout(12000);
+    page.on('pageerror', err => errors.push(err.stack || err.message));
+    page.on('response', response => {
+      if (response.status() >= 400) errors.push(response.status() + ' ' + response.url());
+    });
+    page.on('requestfailed', request => {
+      if (!blocked.has(request.url()) && request.failure()?.errorText !== 'net::ERR_ABORTED')
+        errors.push(request.failure()?.errorText + ' ' + request.url());
+    });
+    await page.route('**/*', route => {
+      const request = route.request();
+      const url = new URL(request.url());
+      if (url.origin !== root.origin) {
+        errors.push('Unexpected external request ' + url.href);
+        return route.abort();
+      }
+      if (noJS && request.resourceType() === 'script') {
+        blocked.add(url.href);
+        return route.abort();
+      }
+      return route.continue();
+    });
+    if (noGL) await page.addInitScript(() => {
+      const getContext = HTMLCanvasElement.prototype.getContext;
+      window.glRequests = 0;
+      HTMLCanvasElement.prototype.getContext = function (type, ...options) {
+        if (/webgl/i.test(type)) { window.glRequests++; return null; }
+        return getContext.call(this, type, ...options);
+      };
+    });
+
+    await page.goto(root.href);
+    await page.evaluate(() => document.fonts.ready);
+    if (dark) {
+      await page.getByRole('button', { name: 'Switch to dark mode' }).click();
+      await expect(page.getByRole('button', { name: 'Switch to light mode' })).toBeVisible();
+      await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    }
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
+      'The page overflows the viewport');
+
+    // Canvas and no-script states have no accessible role. Interact by name.
+    const print = page.locator('.print');
+    const canvas = print.locator('canvas');
+    const toggle = page.locator('.motion-toggle');
+    const play = toggle.and(page.getByRole('button', { name: 'Play animation', exact: true }));
+    const pause = toggle.and(page.getByRole('button', { name: 'Pause animation', exact: true }));
+    await print.scrollIntoViewIfNeeded();
+
+    if (noJS || noGL) {
+      if (noJS) assert(blocked.size > 0, 'The script outage was not exercised');
+      if (noGL) await page.waitForFunction(() => window.glRequests > 0);
+      await checkFallback(print);
+      await expect(toggle).toBeHidden();
+    } else if (reduced) {
+      await compareFrames(page, print, false, false);
+      const active = await page.evaluate(() => document.getAnimations()
+        .filter(a => a.playState === 'running' || a.pending)
+        .map(a => a.animationName || a.effect?.target?.tagName || 'unknown'));
+      assert.deepEqual(active, [], 'Reduced motion should start with no active animations');
+      if (await toggle.isVisible()) await expect(play).toBeVisible();
+      if (!await canvas.isVisible()) await checkFallback(print);
+    } else {
+      await expect(pause).toBeVisible({ timeout: 12000 });
+      await expect(canvas).toBeVisible();
+      assert(await canvas.evaluate(c => !!c.getContext('webgl2')), 'Expected a WebGL2 canvas');
+      if (!dark) {
+        const bounds = await print.boundingBox();
+        await page.mouse.move(bounds.x + bounds.width * .4, bounds.y + bounds.height * .5);
+        await page.mouse.down();
+        await page.mouse.move(bounds.x + bounds.width * .75, bounds.y + bounds.height * .4, { steps: 4 });
+        await expect(print).toHaveCSS('cursor','grabbing');
+        await page.mouse.up();
+        await expect(print).toHaveCSS('cursor','grab');
+      }
+      await compareFrames(page, canvas, true);
+      await pause.click();
+      await expect(play).toBeVisible();
+      await compareFrames(page, canvas, false);
+      await play.click();
+      await expect(pause).toBeVisible();
+      await compareFrames(page, canvas, true);
+    }
+    assert.deepEqual(errors, []);
+  } finally {
+    if (errors.length) console.error(scenario.name, errors);
+    await context.close();
+  }
+}
+
+(async () => {
+  const browser = await chromium.launch({
+    headless: true, executablePath: shell,
+    args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
+  });
+  try {
+    for (const scenario of cases) {
+      try {
+        await check(browser, scenario);
+        console.log('PASS', scenario.name);
+      } catch (err) {
+        console.error('FAIL', scenario.name, err);
+        process.exitCode = 1;
+      }
+    }
+  } finally {
+    await browser.close();
+  }
+})().catch(err => { console.error(err); process.exitCode = 1; });

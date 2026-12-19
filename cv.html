@@ -3,250 +3,251 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; frame-src 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Muhammad Usama — CV · Full-Stack WordPress Developer & AI Automation Engineer</title>
-  <meta name="description" content="CV of Muhammad Usama — Full-Stack WordPress Developer & AI Automation Engineer in Karachi. 4+ years, 35 live client sites, 81+ production n8n automations. Available for remote roles.">
+  <title>Muhammad Usama | Full-Stack Developer &amp; Automation Engineer | CV</title>
+  <meta name="description" content="Muhammad Usama, full-stack developer in Karachi. Client work since January 2021 in PHP, React, Laravel, WordPress, Shopify and automation. View projects or download the CV.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://muhammadusama64874.github.io/Portfolio/cv.html">
   <meta property="og:type" content="profile">
-  <meta property="og:title" content="Muhammad Usama — CV · Full-Stack WordPress Developer & AI Automation Engineer">
-  <meta property="og:description" content="4+ years · 35 live client sites · 81+ production n8n automations · custom WordPress plugins · WooCommerce & Shopify. Download the PDF.">
+  <meta property="og:title" content="Muhammad Usama | Full-Stack Developer &amp; Automation Engineer">
+  <meta property="og:description" content="Selected projects and experience in web applications, commerce, API integrations and automation. Available for positions in Karachi and remote teams.">
   <meta property="og:url" content="https://muhammadusama64874.github.io/Portfolio/cv.html">
-  <meta property="og:image" content="https://muhammadusama64874.github.io/Portfolio/assets/images/cv-card.jpg">
+  <meta property="og:image" content="https://muhammadusama64874.github.io/Portfolio/assets/images/usama-preview.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="./assets/favicon.png" type="image/png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/chrome.css?v=20261102">
-  <script src="./js/theme-init.js?v=20261102"></script>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/chrome.css?v=20261220">
+  <script src="./js/theme-init.js?v=20261220"></script>
   <style>
-    /* The CV sheet itself is always ink-on-paper, whatever the site theme. */
-    .sheet { --ink: #12131a; --sub: #4a4d5a; --rule: #dcdde3; --acc: #4b2fe0; }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg, #f4f3ee); font: 400 10pt/1.45 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-    .toolbar { max-width: 210mm; margin: 96px auto 14px; padding: 0 12px; display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
-    .toolbar a, .toolbar button { font: 600 13px Inter, sans-serif; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line-2, #ccc); background: var(--card, #fff); color: var(--text, #111); cursor: pointer; text-decoration: none; }
-    .toolbar .primary { background: #c8ff2e; color: #0a0b0d; border-color: #c8ff2e; }
-
-    .sheet { width: 210mm; min-height: 297mm; margin: 0 auto 60px; padding: 13mm 15mm 12mm; background: #fff; color: var(--ink); box-shadow: 0 20px 60px rgba(0,0,0,.18); }
-    header.cv { display: grid; grid-template-columns: 1fr auto; gap: 3mm; align-items: end; padding-bottom: 5mm; border-bottom: 2px solid var(--ink); }
-    h1 { font: 800 25pt/1 'Bricolage Grotesque', Inter, sans-serif; letter-spacing: -.03em; margin: 0; }
-    .title { margin: 2.2mm 0 0; font-weight: 600; font-size: 10pt; color: var(--acc); white-space: nowrap; }
-    .avail { margin: 1.5mm 0 0; font-size: 8.6pt; color: var(--sub); white-space: nowrap; }
-    .contact { list-style: none; margin: 0; padding: 0; text-align: right; font-size: 8pt; line-height: 1.6; color: var(--sub); }
-    .contact a { color: var(--ink); text-decoration: none; }
-    .contact li { white-space: nowrap; }
-    .sheet ul.contact { padding: 0; margin: 0; }
-
-    .sheet section { margin-top: 4.2mm; }
-    .sheet h2 { font: 700 8.6pt/1 Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--acc); margin: 0 0 2.6mm; padding-bottom: 1.4mm; border-bottom: 1px solid var(--rule); }
-    .sheet p { margin: 0; }
-    .summary { font-size: 9.4pt; }
-
-    .skills { display: grid; grid-template-columns: 34mm 1fr; gap: 1mm 4mm; font-size: 8.9pt; margin: 0; }
-    .skills dt { font-weight: 600; }
-    .skills dd { margin: 0; color: var(--sub); }
-
-    .job { margin-bottom: 3mm; break-inside: avoid; }
-    .job-head { display: flex; justify-content: space-between; gap: 4mm; align-items: baseline; }
-    .job-head h3 { margin: 0; font-size: 10.2pt; font-weight: 700; }
-    .job-head h3 span { font-weight: 500; color: var(--sub); }
-    .when { font-size: 8.8pt; color: var(--sub); white-space: nowrap; font-variant-numeric: tabular-nums; }
-    .sheet ul { margin: 1.2mm 0 0; padding-left: 4.2mm; }
-    .sheet li { margin: .5mm 0; font-size: 8.95pt; line-height: 1.4; }
-    .sheet li::marker { color: var(--acc); }
-
-    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
-    .proj { margin-bottom: 2.4mm; break-inside: avoid; }
-    .proj b { font-size: 9.4pt; }
-    .proj p { font-size: 8.7pt; color: var(--sub); }
-    .proj a, .sheet .more a { color: var(--acc); text-decoration: none; font-size: 8.4pt; }
-    .sheet .plain { list-style: none; padding: 0; margin: 0; }
-    .sheet .plain li { font-size: 8.8pt; margin: 0 0 1mm; }
-    .plain li span { color: var(--sub); }
-    footer.cv { margin-top: 5mm; padding-top: 2mm; border-top: 1px solid var(--rule); font-size: 8pt; color: var(--sub); display: flex; justify-content: space-between; }
-    footer.cv a { color: var(--sub); text-decoration: none; }
-
-    @media screen and (max-width: 820px) {
-      .sheet { width: 100%; min-height: 0; padding: 22px 18px; margin: 0 0 40px; box-shadow: none; }
-      header.cv { grid-template-columns: 1fr; }
-      .contact { text-align: left; }
-      .title, .avail { white-space: normal; }
-      .skills { grid-template-columns: 1fr; }
-      .skills dt { margin-top: 6px; }
-      .two { grid-template-columns: 1fr; gap: 0; }
-      .job-head { flex-direction: column; gap: 2px; }
-      .toolbar { margin-top: 84px; justify-content: flex-start; }
-      .sheet { font-size: 15px; }
-      .sheet li, .proj p, .skills, .skills dd, .avail, .when, .sheet .plain li, .summary, .contact { font-size: 14px !important; }
-      .proj a, .sheet .more a, footer.cv { font-size: 13px !important; }
-      .contact li a { display: inline-block; padding: 8px 0; }
+    body { margin: 0; background: var(--bg, #f5f4f0); }
+    .cv-tools {
+      max-width: 210mm; margin: 0 auto; padding: 104px 0 16px; display: flex; align-items: center;
+      gap: 10px; flex-wrap: wrap; font: 600 14px/1.2 var(--f-body, system-ui, sans-serif);
+      color: var(--text, currentColor);
     }
-    @page { size: A4; margin: 0; }
+    .cv-tools a, .cv-tools button {
+      display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 18px;
+      font: inherit; color: inherit; cursor: pointer; border-radius: 24px; text-decoration: none;
+      background: transparent; border: 1px solid currentColor;
+    }
+    .cv-tools a:first-child { margin-right: auto; padding-left: 0; border: none; }
+    .cv-tools .cv-download { color: var(--bg, white); background: var(--text, #181918); border-color: transparent; }
+    .cv-tools :is(a,button):hover { text-decoration: underline; text-underline-offset: 3px; }
+    .cv-tools :focus-visible, .cv-page :focus-visible { outline: 3px solid #ce3914; outline-offset: 3px; }
+    .cv-page {
+      --ink: #171918; --soft: #525754; --rule: #d9dbd6; --signal: #f34a21;
+      width: 210mm; min-height: 297mm; padding: 13mm 15mm 11mm; margin: 0 auto 8mm;
+      display: flex; flex-direction: column; background: #fff; color: var(--ink); color-scheme: light;
+      font: 400 11.4pt/1.32 Calibri, "Segoe UI", sans-serif; box-shadow: 0 4px 30px #17191810;
+      border: 1px solid var(--rule);
+    }
+    .cv-page :is(h1,h2,h3,p,ul) { margin: 0; padding: 0; }
+    .cv-page a { color: inherit; text-decoration: underline; text-decoration-color: #a34726; text-underline-offset: .14em; text-decoration-thickness: 1px; }
+    .cv-page a:hover { color: #a02d11; }
+    .cv-page h1 { font: 700 33pt/1.12 "Segoe UI", sans-serif; letter-spacing: -.05em; }
+    .cv-page h1::after { content: "."; color: var(--signal); }
+    .cv-role { font-size: 14pt; font-weight: 700; }
+    .cv-page .cv-contacts { margin: 3mm 0 0; display: flex; flex-wrap: wrap; gap: 1mm 6mm; font-size: 10.5pt; }
+    .cv-contacts > :first-child { flex-basis: 100%; }
+    .cv-page .cv-summary { margin-top: 4mm; padding-top: 4mm; border-top: 1.5pt solid var(--ink); }
+    .cv-page section { margin-top: 5mm; }
+    .cv-page h2 {
+      display: flex; align-items: center; gap: 2.2mm; margin-bottom: 2.6mm;
+      font: 700 10.5pt/1.25 Consolas, monospace; text-transform: uppercase; letter-spacing: .08em;
+    }
+    .cv-page h2::before { content: ""; width: 4mm; border-top: 2pt solid var(--signal); }
+    .cv-page h2::after { content: ""; flex: 1; border-top: 1px solid var(--rule); }
+    .cv-page article + article { margin-top: 3.4mm; }
+    .cv-page h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 3mm; font: 700 12.2pt/1.26 Calibri, "Segoe UI", sans-serif; }
+    .cv-page small { color: var(--soft); font-weight: 400; font-size: 10.5pt; white-space: nowrap; }
+    .cv-page .cv-company { color: var(--soft); font-size: 10.7pt; }
+    .cv-page ul { margin: 1mm 0 0; padding-left: 4.5mm; }
+    .cv-page li::marker { color: var(--signal); }
+    .cv-page li + li { margin-top: .6mm; }
+    .cv-skills p + p, .cv-credentials p + p { margin-top: 1mm; }
+    .cv-page footer, .cv-page .cv-running {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 5px;
+      color: var(--soft); font: 400 10pt/1.25 Calibri, "Segoe UI", sans-serif;
+    }
+    .cv-page .cv-running { color: var(--ink); font-size: 11.5pt; }
+    .cv-page footer { margin-top: auto; padding-top: 5mm; }
+    .cv-page footer > span { white-space: nowrap; }
+    @media screen and (max-width: 840px) {
+      .cv-page { width: 100%; min-height: 0; margin: 0; border: none; padding: 26px max(18px, 5vw); box-shadow: none; }
+      .cv-page + .cv-page { padding-top: 0; }
+      .cv-page .cv-running, .cv-page footer { display: none; }
+      .cv-page h1 { font-size: clamp(1.8rem, 8vw, 2.7rem); }
+      .cv-page h3 { flex-direction: column; gap: 1px; }
+      .cv-page h2 { flex-wrap: wrap; }
+      .cv-page :is(p,li) { font-size: 16px; line-height: 1.45; }
+      .cv-page .cv-contacts { row-gap: 6px; }
+      .cv-page .cv-contacts a { overflow-wrap: anywhere; display: inline-flex; align-items: center; min-height: 32px; }
+      .cv-page .cv-company { margin-bottom: 1mm; }
+      .cv-tools { padding: 94px 5vw 12px; }
+      .cv-tools a, .cv-tools button { padding: 0 12px; }
+    }
+    @media screen and (max-width: 400px) {
+      .cv-tools { font-size: 13px; gap: 7px; }
+      .cv-tools .cv-download { gap: 6px; }
+      .cv-tools .cv-download svg { display: none; }
+    }
+    @page { size: A4; margin: 12mm 14mm; }
     @media print {
-      .sheet { padding: 13mm 15mm 12mm; }
-      .sheet h2 { break-after: avoid; }
-      .job { break-inside: auto; }
-      .job-head { break-after: avoid; }
-      .sheet li { break-inside: avoid; }
-      body { background: #fff; }
-      .toolbar { display: none !important; }
-      .sheet { margin: 0; box-shadow: none; width: 210mm; min-height: 0; }
-      .page-break { break-before: page; padding-top: 12mm; }
+      html, body { background: white !important; color-scheme: light; }
+      body > :not(main) { display: none !important; }
+      .cv-page {
+        display: block; padding: 0; width: auto; min-height: 0; margin: 0; border: none; box-shadow: none;
+        font-size: 10.4pt; line-height: 1.24; print-color-adjust: exact; -webkit-print-color-adjust: exact;
+      }
+      .cv-page + .cv-page { break-before: page; }
+      .cv-page h2 { break-after: avoid; }
+      .cv-page h3 { font-size: 11pt; }
+      .cv-page article { break-inside: avoid; }
+      .cv-page article + article { margin-top: 2.5mm; }
+      .cv-page section { margin-top: 4mm; }
+      .cv-page h2 { margin-bottom: 2mm; }
+      .cv-page :is(.cv-company,small,.cv-contacts) { font-size: 9.5pt; }
     }
   </style>
   <script src="./js/protect.js?v=20261103" defer></script>
 </head>
 <body>
-  <div class="toolbar">
+  <div class="cv-tools">
     <a href="./profile.html">Full profile</a>
-    <a href="./Muhammad-Usama-CV.pdf" download>Download PDF</a>
-    <button class="primary" type="button" id="print-cv">Print</button>
+    <button type="button" id="print-cv">Print</button>
+    <a class="cv-download" href="./Muhammad-Usama-CV.pdf" download>Download PDF<svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><use href="./assets/icons.svg#download"></use></svg></a>
   </div>
 
-  <main class="sheet">
-    <header class="cv">
-      <div>
+  <main id="main">
+    <div class="cv-page">
+      <header>
         <h1>Muhammad Usama</h1>
-        <p class="title">Full-Stack WordPress Developer &amp; AI Automation Engineer</p>
-        <p class="avail">Karachi, Pakistan · Remote worldwide · Available now, 0-day notice</p>
-      </div>
-      <ul class="contact">
-        <li><a href="mailto:tahir12721@gmail.com">tahir12721@gmail.com</a></li>
-        <li><a href="tel:+923207101485">+92 320 7101485</a></li>
-        <li><a href="https://muhammadusama64874.github.io/Portfolio/">muhammadusama64874.github.io/Portfolio</a></li>
-        <li><a href="https://www.linkedin.com/in/muhammad-usama-5996bb24b/">linkedin.com/in/muhammad-usama-5996bb24b</a></li>
-        <li><a href="https://github.com/MUHAMMADUSAMA64874">github.com/MUHAMMADUSAMA64874</a></li>
-      </ul>
-    </header>
-
-    <section>
-      <h2>Profile</h2>
-      <p class="summary">Full-stack WordPress developer and AI automation engineer with <b>4+ years</b> of shipping production work. I have delivered <b>35 live client websites</b> for businesses in the UK, US, EU and Pakistan on WordPress, WooCommerce and Shopify, built <b>81+ production n8n automations</b>, and led a 6-language Joomla-to-WordPress migration for Chef Academy of London. I build custom plugins instead of page-builder workarounds, and I measure automations by the hours they give back.</p>
-    </section>
-
-    <section>
-      <h2>Skills</h2>
-      <dl class="skills">
-        <dt>CMS &amp; e-commerce</dt><dd>WordPress (custom themes &amp; plugins), WooCommerce, Shopify / Liquid, ACF Pro, Elementor Pro, Polylang Pro, WP Rocket, Rank Math</dd>
-        <dt>Automation &amp; AI</dt><dd>n8n, Make.com, OpenAI, Claude, Gemini, Ollama (Llama 3.2), LLM agents, prompt engineering</dd>
-        <dt>Languages</dt><dd>PHP, JavaScript (ES6+), Python, HTML5, CSS3, SQL · Node.js, Express, Laravel</dd>
-        <dt>APIs &amp; data</dt><dd>REST, GraphQL, webhooks, Playwright, Puppeteer, Cheerio, Apify, DataForSEO · MySQL, PostgreSQL / Supabase, MongoDB</dd>
-        <dt>Tools &amp; hosting</dt><dd>Git / GitHub, Docker, DigitalOcean, Cloudways, cPanel, Stripe, Google Workspace APIs, Jira, ClickUp</dd>
-      </dl>
-    </section>
-
-    <section>
-      <h2>Experience</h2>
-
-      <div class="job">
-        <div class="job-head"><h3>WordPress Developer <span>· Codencoders, Karachi</span></h3><span class="when">Feb 2026 – Present</span></div>
-        <ul>
-          <li>Build and maintain client websites for UK and US businesses on WordPress, WooCommerce, Shopify and custom code — including Hairforce 1, Whoopba, Snugglebug, Accretive Wealth Management, Copa System and Air Avizone.</li>
-          <li>Develop custom plugin functionality and ACF Pro content models so clients can update their sites without page builders or a developer.</li>
-          <li>Run performance and technical-SEO audits (WP Rocket, WebP, database query tuning, Rank Math), cutting page load times by 40–60%.</li>
-        </ul>
-      </div>
-
-      <div class="job">
-        <div class="job-head"><h3>n8n Automation Engineer <span>· Decotechs, Karachi</span></h3><span class="when">Sep 2025 – Feb 2026</span></div>
-        <ul>
-          <li>Designed and deployed 81+ AI-driven automation workflows with n8n and Make.com, connecting LLMs, web scrapers, databases, CRMs and Telegram / Slack bots.</li>
-          <li>Built LLM pipelines on both cloud models and local models via Ollama, plus scraping and data-cleaning flows that turned raw web data into reports.</li>
-        </ul>
-      </div>
-
-      <div class="job">
-        <div class="job-head"><h3>Lead WordPress &amp; Migration Engineer <span>· Chef Academy of London &amp; Online (UK, freelance)</span></h3><span class="when">2025 – Present</span></div>
-        <ul>
-          <li>Migrated the academy from legacy Joomla to WordPress across 6 languages with Polylang Pro, resolving 26 cross-language routing and taxonomy conflicts.</li>
-          <li>Mapped 3,474 legacy URLs to 301 redirects to protect search rankings, and audited 72 Stripe payment links used for enrolment deposits.</li>
-          <li>Built a custom course-booking plugin: intake dates, waitlists with threshold alerts, enrolment forms and admin notifications.</li>
-        </ul>
-      </div>
-
-      <div class="job">
-        <div class="job-head"><h3>WordPress Developer <span>· Diznik, Karachi</span></h3><span class="when">Jul 2024 – Jul 2025</span></div>
-        <ul>
-          <li>Built bespoke WordPress themes and WooCommerce stores from Figma designs for clients such as Home Sweet Linens, Dawateislami USA, Rogue Logics and Flintrock Suites.</li>
-          <li>Handled speed optimisation, responsive design systems and deployments on Cloudways and DigitalOcean.</li>
-        </ul>
-      </div>
-
-      <div class="job">
-        <div class="job-head"><h3>Web Developer <span>· XPACE Technologies (Pvt) Ltd, Karachi</span></h3><span class="when">May 2024 – Jul 2024</span></div>
-        <ul><li>Shipped full-stack features with Laravel, MySQL and responsive front ends.</li></ul>
-      </div>
-
-      <div class="job">
-        <div class="job-head"><h3>WordPress Developer <span>· BrandSoft Solutions, Karachi</span></h3><span class="when">Oct 2023 – Feb 2024</span></div>
-        <ul><li>Customised themes and WooCommerce flows, fixed production bugs and built in-house plugins (certificate generator, employee directory).</li></ul>
-      </div>
-
-      <div class="job">
-        <div class="job-head"><h3>SEO &amp; WordPress Intern <span>· DigiSkills.pk (remote)</span></h3><span class="when">Nov 2022 – Jan 2023</span></div>
-      </div>
-    </section>
-
-    <section>
-      <h2>Selected automations</h2>
-      <ul>
-        <li><b>Monthly SEO reporting engine</b> — pulls DataForSEO and Sheets data, a local Llama 3.2 model writes the analysis, and 15+ Google Slides are generated, exported and emailed. Saves 15–20 hours a month.</li>
-        <li><b>WordPress auto-publisher</b> — drafts SEO articles with OpenAI, publishes through the WordPress REST API and syndicates to Facebook, X and LinkedIn. Saves 10–15 hours a week.</li>
-        <li><b>SERP rank tracker</b> — daily keyword checks via DataForSEO with alerts on ±3-position moves and history in Google Sheets.</li>
-        <li><b>WhatsApp helpdesk bot</b> — authenticates users against MongoDB and routes tickets to the right person with an instant reply.</li>
-        <li><b>Invoice extraction</b> — parallel Gemini agents turn uploaded PDFs into structured records, keeping only results above a 90% confidence threshold.</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Selected projects</h2>
-      <div class="two">
-        <div>
-          <div class="proj"><b>n8n Workflow Hub</b><p>16 production workflows, sanitised and ready to import into any n8n canvas.</p><a href="https://muhammadusama64874.github.io/Portfolio/n8n-hub.html">muhammadusama64874.github.io/Portfolio/n8n-hub.html</a></div>
-          <div class="proj"><b>Commander Safeguard Web Museum</b><p>Restored a 2005–2016 cartoon brand site from the Internet Archive: 767 recovered files, 10 playback years, Flash games running again in Ruffle.</p><a href="https://muhammadusama64874.github.io/Portfolio/commander-safeguard/">muhammadusama64874.github.io/Portfolio/commander-safeguard/</a></div>
+        <p class="cv-role">Full-Stack Developer &amp; Automation Engineer</p>
+        <div class="cv-contacts">
+          <span>Karachi, Pakistan · Available for remote and on-site roles</span>
+          <a href="mailto:tahir12721@gmail.com">tahir12721@gmail.com</a>
+          <a href="tel:+923207101485">+92 320 7101485</a>
+          <a href="https://muhammadusama64874.github.io/Portfolio/">Portfolio</a>
+          <a href="https://www.linkedin.com/in/muhammad-usama-5996bb24b/">LinkedIn</a>
+          <a href="https://github.com/MUHAMMADUSAMA64874">GitHub</a>
         </div>
-        <div>
-          <div class="proj"><b>ASL Gesture Interpreter</b><p>Android app that recognises sign language in real time on-device with CameraX, MediaPipe hand landmarks and TensorFlow Lite.</p></div>
-          <div class="proj"><b>Hand-tracking Fruit Ninja</b><p>Browser game you slice with your index finger, using MediaPipe hand tracking and HTML Canvas.</p><a href="https://github.com/MUHAMMADUSAMA64874/hand_detection_game">github.com/MUHAMMADUSAMA64874/hand_detection_game</a></div>
-        </div>
-      </div>
-      <p class="more" style="font-size:9pt;margin-top:1mm">All 90 projects, with live links and screenshots: <a href="https://muhammadusama64874.github.io/Portfolio/#archive">muhammadusama64874.github.io/Portfolio</a></p>
-    </section>
+      </header>
 
-    <div class="two">
+      <p class="cv-summary">I’ve built web applications and online stores for clients since January 2021. I work across React interfaces, PHP backends and API integrations. I led a six-language migration for a London culinary school and deployed 81+ workflows at Decotechs.</p>
+
       <section>
-        <h2>Education</h2>
-        <ul class="plain">
-          <li><b>BS Computer Science</b><br><span>Karachi Institute of Economics &amp; Technology (KIET) · 2022 – 2026 · CGPA 3.23 / 4.00</span></li>
-          <li><b>HSC, Pre-Engineering</b><br><span>Fazaia Degree College, Karachi · 2018 – 2019</span></li>
-        </ul>
-        <h2 style="margin-top:4mm">Languages</h2>
-        <ul class="plain"><li>English <span>— professional working</span> · Urdu <span>— native</span></li></ul>
+        <h2>Professional experience</h2>
+        <article>
+          <h3><span>AI Automation &amp; Full-Stack Developer</span><small>Feb 2026 - Present</small></h3>
+          <p class="cv-company">Codencoders · Karachi</p>
+          <ul>
+            <li>Build and maintain WordPress, WooCommerce and Shopify sites for UK and US clients.</li>
+            <li>Created custom post types and ACF fields for <a href="https://hairforce-1.co.uk/training-academy/">Hairforce 1</a> so staff can edit course and team information without changing page layouts.</li>
+          </ul>
+        </article>
+        <article>
+          <h3><span>Lead WordPress &amp; Migration Engineer</span><small>2025 - Present</small></h3>
+          <p class="cv-company"><a href="https://www.chefacademyoflondon.com/en/course/professional-chef-course/">Chef Academy of London &amp; Online</a> · UK, freelance</p>
+          <ul>
+            <li>Led the move from Joomla to WordPress in six languages. Mapped 3,474 legacy URLs to 301 redirects and resolved 26 routing and taxonomy conflicts across languages in Polylang Pro.</li>
+            <li>Built a PHP booking plugin that ties enrolments to course dates, tracks waitlists and alerts staff when a list reaches its threshold. Audited 72 Stripe payment links for deposits.</li>
+          </ul>
+        </article>
+        <article>
+          <h3><span>Full Stack Engineer</span><small>Jan 2021 - Present</small></h3>
+          <p class="cv-company">Self-employed · Remote</p>
+          <ul>
+            <li>Develop custom themes and plugins for WordPress. Connect client systems through REST APIs and webhooks to update CRM records, send notifications and process payment events.</li>
+          </ul>
+        </article>
+        <article>
+          <h3><span>n8n Automation Engineer</span><small>Sep 2025 - Feb 2026</small></h3>
+          <p class="cv-company">Decotechs · Karachi</p>
+          <ul>
+            <li>Deployed 81+ workflows in n8n and Make.com connecting scrapers, databases, CRMs, language models and messaging tools. Published <a href="https://muhammadusama64874.github.io/Portfolio/n8n-hub.html">16 workflow examples</a> with credentials and client data removed.</li>
+            <li>Automated monthly SEO reports with Google Sheets, a local Llama model and Google Slides. The workflow generates and emails a PDF, saving an estimated 15-20 hours per month.</li>
+          </ul>
+        </article>
+        <article>
+          <h3><span>WordPress Developer</span><small>Jul 2024 - Jul 2025</small></h3>
+          <p class="cv-company">Diznik · Karachi</p>
+          <ul>
+            <li>Turned Figma designs into responsive WooCommerce stores and WordPress themes for clients including Home Sweet Linens. Optimised page speed and deployed to Cloudways and DigitalOcean.</li>
+          </ul>
+        </article>
       </section>
-      <section>
-        <h2>Certifications</h2>
-        <ul class="plain">
-          <li>Building Web Applications in PHP <span>— University of Michigan, 2025</span></li>
-          <li>Python Basics <span>— University of Michigan, 2025</span></li>
-          <li>HTML, CSS and JavaScript for Web Developers <span>— Johns Hopkins University, 2025</span></li>
-          <li>Introduction to Web Development <span>— UC Davis, 2025</span></li>
-          <li>Build a Full Website using WordPress <span>— Coursera Project Network, 2025</span></li>
-          <li>React.js AI Chatbot with ChatGPT, Gemini &amp; DeepSeek <span>— Udemy, 2025</span></li>
-          <li>Git, GitHub &amp; Markdown <span>— Udemy, 2025</span></li>
-          <li>HTML, CSS &amp; Bootstrap <span>— Udemy, 2023</span></li>
-        </ul>
+
+      <section class="cv-skills">
+        <h2>Technical skills</h2>
+        <p><strong>Applications</strong> · JavaScript, React, Vite, HTML, CSS, PHP, Laravel, Python, Node.js, Express</p>
+        <p><strong>Data and APIs</strong> · SQL, MySQL, PostgreSQL, MongoDB, REST, GraphQL, webhooks, Stripe</p>
+        <p><strong>Commerce</strong> · WordPress, WooCommerce, Shopify, Liquid, ACF Pro, Polylang Pro</p>
+        <p><strong>Automation and delivery</strong> · n8n, Make.com, Ollama, OpenAI, Google Workspace APIs, Git, Docker</p>
       </section>
+      <footer><a href="https://muhammadusama64874.github.io/Portfolio/">muhammadusama64874.github.io/Portfolio</a><span>01 / 02</span></footer>
     </div>
 
-    <footer class="cv">
-      <span>Muhammad Usama · CV · November 2026</span>
-      <a href="https://muhammadusama64874.github.io/Portfolio/">muhammadusama64874.github.io/Portfolio</a>
-    </footer>
-  </main>
+    <div class="cv-page">
+      <header class="cv-running"><strong>Muhammad Usama</strong><a href="mailto:tahir12721@gmail.com">tahir12721@gmail.com</a></header>
+      <section>
+        <h2>Selected projects</h2>
+        <article>
+          <h3><a href="https://equessys.com/tools">EQUESSYS | Data centre calculator</a></h3>
+          <p>Built a React and Vite interface for engineers sizing a data centre. Users can start with either the IT load or the number of racks to estimate power and backup capacity.</p>
+        </article>
+        <article>
+          <h3><a href="https://muhammadusama64874.github.io/Portfolio/#project-qrlytics">QRlytics | Campaign analytics (staging)</a></h3>
+          <p>Built a Laravel and MySQL application that separates a printed QR code from its destination. Owners can update the URL without reprinting and view scans by campaign, device and location.</p>
+        </article>
+        <article>
+          <h3><a href="https://seaholmautomatic.com/">Seaholm Automatic | Shopify storefront</a></h3>
+          <p>Developed reusable Liquid sections and product templates for a watch retailer. The same components display featured watches on landing pages and organise products into collections.</p>
+        </article>
+        <article>
+          <h3><a href="https://muhammadusama64874.github.io/Portfolio/n8n-hub.html">Keyword rank tracker | Reporting automation</a></h3>
+          <p>Grouped keywords into batches of 100 for DataForSEO, recorded daily rankings in Google Sheets and sent webhook alerts when a keyword moved at least three positions in either direction.</p>
+        </article>
+        <article>
+          <h3>ASL gesture interpreter | Android</h3>
+          <p>Built an Android prototype to recognise American Sign Language hand shapes on the device. CameraX captures frames, MediaPipe tracks hand landmarks and TensorFlow Lite classifies gestures.</p>
+        </article>
+      </section>
 
-  <script type="module" src="./js/page-cv.js?v=20261103"></script>
+      <section>
+        <h2>Earlier experience</h2>
+        <article>
+          <h3><span>Web Developer Intern</span><small>May 2024 - Jul 2024</small></h3>
+          <p class="cv-company">XPACE Technologies (Pvt) Ltd · Karachi</p>
+          <p>Shipped responsive interfaces, Laravel endpoints and MySQL data models for web applications.</p>
+        </article>
+        <article>
+          <h3><span>WordPress Developer Intern</span><small>Oct 2023 - Feb 2024</small></h3>
+          <p class="cv-company">BrandSoft Solutions · Karachi</p>
+          <p>Built internal plugins for generating certificates and maintaining an employee directory. Customised WooCommerce flows and fixed production issues.</p>
+        </article>
+        <article>
+          <h3><span>SEO &amp; WordPress Intern</span><small>Nov 2022 - Jan 2023</small></h3>
+          <p class="cv-company">DigiSkills.pk · Remote</p>
+          <p>Worked on page structure, on-page SEO and WordPress content management.</p>
+        </article>
+      </section>
+
+      <section class="cv-credentials">
+        <h2>Education and languages</h2>
+        <h3><span>BS Computer Science</span><small>2022 - 2026</small></h3>
+        <p>Karachi Institute of Economics &amp; Technology (KIET) · Graduated 2026 · CGPA 3.23 / 4.00</p>
+        <p>English (professional working proficiency) · Urdu (native)</p>
+      </section>
+      <section class="cv-credentials">
+        <h2>Selected certifications</h2>
+        <p><a href="https://www.coursera.org/account/accomplishments/verify/4HVBIOSDLLRH">Building Web Applications in PHP</a> · University of Michigan, 2025</p>
+        <p><a href="https://www.coursera.org/account/accomplishments/verify/M8KWDA8FYFXH">Python Basics</a> · University of Michigan, 2025</p>
+        <p><a href="https://www.coursera.org/account/accomplishments/verify/5L3TTS7YY14A">HTML, CSS, and JavaScript for Web Developers</a> · Johns Hopkins University, 2025</p>
+      </section>
+      <footer><a href="https://muhammadusama64874.github.io/Portfolio/#archive">muhammadusama64874.github.io/Portfolio/#archive</a><span>02 / 02</span></footer>
+    </div>
+  </main>
+  <script type="module" src="./js/page-cv.js?v=20261220"></script>
 </body>
 </html>
