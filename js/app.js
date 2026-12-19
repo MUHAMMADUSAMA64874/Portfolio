@@ -78,8 +78,15 @@ for (const [key,definition] of Object.entries(statusMeta)) {
 }
 function renderArchive() {
   const term = search.value.trim().toLowerCase();
-  matching = ordered.filter(p => (!category || p.category === category) && (!status.value || status.value === p.status)
+  // Count the choices for this category and search before filtering by status.
+  const candidates = ordered.filter(p => (!category || p.category === category)
     && [p.title, p.category, p.role, p.summary, p.subtitle, ...p.tech].join(' ').toLowerCase().includes(term));
+  const totals = new Map();
+  for (const p of candidates) totals.set(p.status, (totals.get(p.status) || 0) + 1);
+  for (const option of status.options) {
+    option.dataset.count = option.value ? totals.get(option.value) || 0 : candidates.length;
+  }
+  matching = status.value ? candidates.filter(p => p.status === status.value) : candidates;
   for (const button of byCategory.children) button.setAttribute('aria-pressed', button.dataset.cat === category);
   const shown = matching.slice(0,limit);
   $('#count').textContent = matching.length ? `Showing ${shown.length} of ${matching.length} · Status at last check` : 'No matching projects. Try another term or filter.';
