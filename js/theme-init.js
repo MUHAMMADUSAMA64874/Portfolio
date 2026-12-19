@@ -1,8 +1,8 @@
-// Default to paper. Respect an explicit choice across every portfolio page.
+// Preserve the reader's choice across the gallery, profile and workflow viewer.
 try {
   const theme = localStorage.getItem('portfolio-theme');
-  document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light';
-} catch { document.documentElement.dataset.theme = 'light'; }
+  document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+} catch { document.documentElement.dataset.theme = 'dark'; }
 
 // Only the front cover gets an entrance. Project links and history stay instant.
 if (document.documentElement.hasAttribute('data-cover')) {
@@ -23,12 +23,12 @@ if (document.documentElement.hasAttribute('data-cover')) {
       window.addEventListener(type, clear, options);
     }
     motion.addEventListener('change', clear, options);
-    // Prepare just the portrait and wordmark. Never wait for WebGL or the archive.
-    const portrait = new Image();
-    portrait.src = './assets/images/my-avatar1.webp';
+    // The still uses the same camera as the 3D scene. Never wait on WebGL.
+    const still = new Image();
+    still.src = './assets/images/kinetic.webp?v=mu3';
     const runner = new Image();
     runner.src = './assets/mouse/run.webp';
-    const photo = portrait.decode().catch(() => {});
+    const photo = still.decode().catch(() => {});
     document.addEventListener('animationend', async event => {
       if (event.animationName === 'lap') {
         await Promise.allSettled([photo, document.fonts.ready]);

@@ -23,7 +23,7 @@ function field(svg, mode) {
         Math.cos(1.7*v-z*4)*32 - 125*Math.exp(-((u-.32-.27*z)**2)*65)*Math.cos(z*4.1);
       curve.push([x.toFixed(1),y.toFixed(1)]);
     }
-    layer(lines,'polyline',{points:curve.join(' '),stroke:i%9===4?'#bbddff':'#719cff',
+    layer(lines,'polyline',{points:curve.join(' '),stroke:i%9===4?'#ebf2dd':'#7b8a6c',
       opacity:(.3+.7*Math.sin(z*Math.PI)).toFixed(2)});
     if ([8,18,30,39,46].includes(i)) positions.push(curve[[28,46,58,71,81][positions.length]]);
   }
@@ -31,15 +31,15 @@ function field(svg, mode) {
     layer(svg,'polyline',{points:positions.join(' '),stroke:'#c6ff69','stroke-width':2.4,class:'signal'});
     for(const [cx,cy] of positions) {
       layer(svg,'circle',{cx,cy,r:14,stroke:'#c6ff69',opacity:.55});
-      layer(svg,'circle',{cx,cy,r:6,class:'point',stroke:'#08183a','stroke-width':2});
+      layer(svg,'circle',{cx,cy,r:6,class:'point',stroke:'#10110f','stroke-width':2});
     }
   }else lines.setAttribute('opacity','.25');
 }
 function papers(svg) {
   const pages=layer(svg,'g',{transform:'translate(350 271) rotate(-24) skewX(29) scale(1 .69)'});
   for (const y of [80,0,-80]) {
-    const sheet=layer(pages,'g',{transform:'translate('+y+' '+y+')',stroke:'#adc6ff','stroke-width':2.5});
-    layer(sheet,'rect',{x:-124,y:-146,width:248,height:292,rx:13,fill:y===-80?'#204dd8':'#0c2157'});
+    const sheet=layer(pages,'g',{transform:'translate('+y+' '+y+')',stroke:'#dce9ce','stroke-width':2.5});
+    layer(sheet,'rect',{x:-124,y:-146,width:248,height:292,rx:4,fill:y===-80?'#354925':'#161914'});
     for(let i=0;i<8;i++)layer(sheet,'path',{d:'M-90 '+(-103+i*25)+'h'+[92,0,162,180,147,131,174,83][i],'stroke-width':i?5:11});
     layer(sheet,'path',{d:'M-90 107h176',stroke:'#c6ff69','stroke-width':9,class:'signal'});
   }
@@ -49,7 +49,7 @@ function landmarks(svg) {
     [287,223],[273,155],[263,110],[254,67],[341,207],[338,135],[337,83],[340,40],
     [388,215],[400,151],[411,106],[422,70],[431,236],[458,191],[479,160],[501,136]];
   const edges = [[0,1,2,3,4],[0,5,6,7,8],[5,9,10,11,12],[9,13,14,15,16],[13,17,18,19,20],[17,0]];
-  for(const path of edges)layer(svg,'polyline',{points:path.map(i=>hand[i]).join(' '),stroke:'#c5dcff','stroke-width':5,class:'signal'});
+  for(const path of edges)layer(svg,'polyline',{points:path.map(i=>hand[i]).join(' '),stroke:'#edf2dc','stroke-width':5,class:'signal'});
   for(const [cx,cy] of hand)layer(svg,'circle',{cx,cy,r:7,class:'point',stroke:'#11265a','stroke-width':3});
 }
 export function initPlate() {

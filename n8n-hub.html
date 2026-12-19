@@ -5,64 +5,79 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>n8n workflows — Muhammad Usama</title>
+  <title>n8n workflows | Muhammad Usama</title>
   <meta name="description" content="Explore 16 n8n workflows for AI document search, research extraction, reporting and customer support. Inspect the nodes and download a JSON example.">
   <meta name="robots" content="index,follow">
-  <meta name="theme-color" content="#0b1020">
+  <meta name="theme-color" content="#10110f">
   <link rel="canonical" href="https://muhammadusama64874.github.io/Portfolio/n8n-hub.html">
-  <link rel="icon" href="./assets/mark.svg?v=ai1" type="image/svg+xml">
+  <link rel="icon" href="./assets/mark.svg?v=mu3" type="image/svg+xml">
+  <script src="./js/theme-init.js?v=mu3"></script>
   <link rel="preload" href="./assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./css/chrome.css?v=20261220-ai1">
-  <link rel="stylesheet" href="./css/pointer.css?v=20261220-ai1">
-  <link rel="stylesheet" href="./css/n8n-hub.css?v=20261220-ai1">
-  <script src="./js/protect.js?v=20261103" defer></script>
-  <script type="module" src="./js/page-hub.js?v=20261220-ai1"></script>
-  <script type="module" src="./js/n8n-hub.js?v=20261220-ai1"></script>
+  <link rel="stylesheet" href="./css/chrome.css?v=mu3">
+  <link rel="stylesheet" href="./css/pointer.css?v=mu3">
+  <link rel="stylesheet" href="./css/n8n-hub.css?v=mu3">
+  <script src="./js/protect.js?v=mu3" defer></script>
+  <script type="module" src="./js/page-hub.js?v=mu3"></script>
+  <script type="module" src="./js/n8n-hub.js?v=mu3"></script>
 </head>
 <body>
   <a class="hub-skip" href="#library">Skip to all workflows</a>
   <main class="hub" id="n8n-hub-root">
     <header class="hub-intro">
-      <h1>n8n workflows<span>.</span></h1>
-      <p>Explore 16 examples, including AI document search, research extraction and reporting with local language models. Inspect a workflow or download its JSON for n8n.</p>
+      <h1><span>n8n</span> workflows</h1>
+      <div>
+        <p>I use n8n to search PDFs, extract research data and build reports with local language models.</p>
+        <a href="#library">Browse all 16 workflows <svg aria-hidden="true"><use href="./assets/icons.svg?v=mu3#down"/></svg></a>
+      </div>
     </header>
-    <noscript>Enable JavaScript to explore these examples or <a href="./index.html#automation">read the case study</a>.</noscript>
+    <noscript>Enable JavaScript to explore these examples or <a href="./index.html#work">view selected work</a>.</noscript>
+    <p class="hub-loading" id="hub-loading" role="status" hidden>Loading workflows…</p>
     <section id="n8n-viewer-stage" aria-labelledby="viewer-title" tabindex="-1" hidden>
       <div class="hub-info">
-        <p class="label" id="viewer-meta"></p>
-        <h2 id="viewer-title"></h2>
+        <div>
+          <p class="label" id="viewer-meta"></p>
+          <h2 id="viewer-title"></h2>
+        </div>
         <p id="viewer-desc"></p>
         <div class="hub-actions">
-          <button id="btn-copy-workflow" type="button"><svg aria-hidden="true"><use href="./assets/icons.svg?v=ai1#copy"/></svg>Copy JSON</button>
-          <button id="btn-download-workflow" type="button" aria-label="Download workflow JSON"><svg aria-hidden="true"><use href="./assets/icons.svg?v=ai1#download"/></svg>Download</button>
+          <button id="btn-copy-workflow" type="button"><svg aria-hidden="true"><use href="./assets/icons.svg?v=mu3#copy"/></svg>Copy JSON</button>
+          <button id="btn-download-workflow" type="button" aria-label="Download workflow JSON"><svg aria-hidden="true"><use href="./assets/icons.svg?v=mu3#download"/></svg>Download</button>
+          <p id="copy-status" role="status"></p>
         </div>
-        <p id="copy-status" role="status"></p>
       </div>
       <div class="hub-diagram">
         <div class="hub-toolbar">
           <span class="label" id="diagram-label">Example path</span>
-          <div class="hub-zoom">
-            <button id="btn-zoom-out" type="button" aria-label="Zoom out">−</button>
-            <button id="btn-zoom-reset" type="button" aria-label="100% — Reset zoom" title="Reset zoom">100%</button>
-            <button id="btn-zoom-in" type="button" aria-label="Zoom in">+</button>
+          <div class="hub-controls">
+            <div class="hub-zoom" role="group" aria-label="Path zoom">
+              <button id="btn-zoom-out" type="button" aria-label="Zoom out">−</button>
+              <button id="btn-zoom-reset" type="button" aria-label="100%, reset zoom" title="Reset zoom">100%</button>
+              <button id="btn-zoom-in" type="button" aria-label="Zoom in">+</button>
+            </div>
+            <div class="hub-pan" role="group" aria-label="Path navigation" hidden>
+              <button id="path-prev" type="button" aria-label="Previous steps" aria-controls="n8n-pipeline-viewport"><svg aria-hidden="true"><use href="./assets/icons.svg?v=mu3#next"/></svg></button>
+              <button id="path-next" type="button" aria-label="Next steps" aria-controls="n8n-pipeline-viewport"><svg aria-hidden="true"><use href="./assets/icons.svg?v=mu3#next"/></svg></button>
+            </div>
           </div>
         </div>
         <div id="n8n-pipeline-viewport" role="region" aria-label="Node path, scroll to explore" tabindex="0">
           <ol id="n8n-nodes-flow"></ol>
         </div>
-        <details>
-          <summary>Inspect all nodes</summary>
-          <ol id="node-list" tabindex="0" aria-label="All nodes in the export"></ol>
-        </details>
+      </div>
+      <details>
+        <summary>Inspect all nodes</summary>
+        <ol id="node-list" tabindex="0" aria-label="All nodes in the export"></ol>
+      </details>
+      <p class="hub-guide">Paste the JSON into a blank n8n canvas. Review each step, configure your credentials and replace example destinations before running.</p>
+    </section>
+    <section id="library" aria-labelledby="library-heading" tabindex="-1">
+      <div class="hub-heading"><h2 id="library-heading">Workflow library</h2><span class="label" id="total" role="status"></span></div>
+      <div class="hub-library">
+        <div id="n8n-filter-bar" role="group" aria-label="Filter by category"></div>
+        <div id="n8n-cards-grid"></div>
       </div>
     </section>
-    <p class="hub-guide">Paste the JSON into a blank n8n canvas. Review each step, configure your credentials and replace example destinations before running.</p>
-    <section id="library" aria-labelledby="library-heading">
-      <div class="hub-heading"><h2 id="library-heading">Workflow library</h2><span class="label" id="total" role="status"></span></div>
-      <div id="n8n-filter-bar" role="group" aria-label="Filter by category"></div>
-      <div id="n8n-cards-grid"></div>
-    </section>
-    <footer><a href="./index.html#work">← Back to selected work</a><span>Muhammad Usama</span></footer>
+    <footer><a href="./index.html#work"><svg aria-hidden="true"><use href="./assets/icons.svg?v=mu3#next"/></svg>Back to selected work</a><span>Muhammad Usama</span></footer>
   </main>
 </body>
 </html>

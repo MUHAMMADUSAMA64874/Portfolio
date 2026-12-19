@@ -15,7 +15,7 @@ const { outputFiles } = await build({
 });
 for (const file of outputFiles) {
   // A new material also needs a fresh dynamic import on cached Pages sites.
-  const output = file.text.replace('import("./kinetic.js")', 'import("./kinetic.js?v=20261220-ai1")');
+  const output = file.text.replace('import("./kinetic.js")', 'import("./kinetic.js?v=mu3")');
   await writeFile(file.path, output);
   console.log(file.path.split(/[\\/]/).pop(), Math.round(gzipSync(file.contents).length/1024)+' KB gzip');
 }

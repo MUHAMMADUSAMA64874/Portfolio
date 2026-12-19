@@ -1,11 +1,11 @@
-import { initChrome, icon } from './chrome.js?v=20261220-ai1';
+import { initChrome, icon } from './chrome.js?v=mu3';
 import { meta, projects, categories, categoryShort, statusMeta } from './data.js?v=20261220-ai1';
 import { mountBookingExample } from './booking-example.js?v=20261220';
 import { cases } from './cases.js?v=20261220';
-import { renderProfileSections, esc } from './profile-sections.js?v=folio2';
+import { renderProfileSections, esc } from './profile-sections.js?v=mu3';
 
-import { initPlate } from './ai-plate.js?v=20261220-ai1';
-import { initMouseGuide } from './mouse.js?v=folio2';
+import { initPlate } from './ai-plate.js?v=mu3';
+import { initMouseGuide } from './mouse.js?v=mu3';
 
 const $ = selector => document.querySelector(selector);
 initChrome();
@@ -14,7 +14,7 @@ initMouseGuide();
 initPlate();
 $('#year').textContent = new Date().getFullYear();
 // Match the fixed menu to the section crossing the reading line.
-const menuLinks = [...document.querySelectorAll('#menu a')];
+const menuLinks = [...document.querySelectorAll('#menu a[href^="#"]')];
 const activeSections = new Set();
 function updateMenu(entries) {
   for (const {target, isIntersecting} of entries) {
@@ -96,9 +96,11 @@ function renderArchive() {
   const shown = matching.slice(0,limit);
   $('#count').textContent = matching.length ? `Showing ${shown.length} of ${matching.length} · Status at last check` : 'No matching projects. Try another term or filter.';
   $('#reset').hidden = !(category || term || status.value);
-  grid.innerHTML = shown.map(p => `<a class="record" href="#project-${esc(p.id)}" aria-haspopup="dialog">
+  grid.innerHTML = shown.map((p,index) => `<a class="record" href="#project-${esc(p.id)}" aria-haspopup="dialog">
+    <span class="record-index" aria-hidden="true">${String(index+1).padStart(2,'0')}</span>
     <img src="${esc(thumb(p))}" alt="" width="800" height="520" loading="lazy">
-    <strong>${esc(p.title)}</strong><small>${esc(p.tech[0])} · ${esc(statusName(p))}</small></a>`).join('');
+    <strong>${esc(p.title)}</strong><span class="record-tech">${esc(p.tech.slice(0,2).join(' / '))}</span>
+    <small data-state="${esc(p.status)}">${esc(statusName(p))}</small>${icon('next')}</a>`).join('');
   $('#more').hidden = limit >= matching.length;
 }
 function filter() { limit = pageSize; renderArchive(); }

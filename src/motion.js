@@ -3,6 +3,8 @@ import { animateMini as animate, inView } from 'motion';
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const panel = document.querySelector('.print');
 const toggle = document.querySelector('.motion-toggle');
+const controls = panel.querySelector('.art-controls');
+const mesh = panel.querySelector('.mesh-toggle');
 const canvas = panel.querySelector('canvas');
 const ease = [.2,.78,.2,1];
 let paused = reduced.matches || !!navigator.connection?.saveData;
@@ -25,7 +27,7 @@ function draw() {
 
 function tick(now) {
   frame = requestAnimationFrame(tick);
-  // Keep the portrait inexpensive even on high-refresh screens.
+  // Cap rendering even on high-refresh screens.
   if (lastTime && now - lastTime < 1000/30 - .75) return;
   const dt = lastTime ? Math.min((now-lastTime)/1000,.075) : 0;
   lastTime = now;
@@ -45,6 +47,7 @@ function fallback() {
   cancelAnimationFrame(frame);
   frame = 0;
   toggle.hidden = true;
+  controls.hidden = true;
   panel.classList.remove('is-live','is-playing','is-dragging');
   effect?.dispose();
   effect = null;
@@ -62,6 +65,7 @@ async function loadScene() {
     draw();
     panel.classList.add('is-live');
     toggle.hidden = false;
+    controls.hidden = false;
     sync();
   } catch {
     // The still is a render of this same scene. It also works without JS.
@@ -112,6 +116,13 @@ for (const dialog of document.querySelectorAll('dialog')) {
 }
 canvas.addEventListener('webglcontextlost',fallback);
 toggle.addEventListener('click', () => { paused = !paused; sync(); });
+mesh.addEventListener('click', () => {
+  if (!effect) return;
+  const on = mesh.getAttribute('aria-pressed') === 'false';
+  mesh.setAttribute('aria-pressed', String(on));
+  effect.wireframe(on);
+  draw();
+});
 reduced.addEventListener('change', () => {
   paused = reduced.matches;
   sync();

@@ -1,28 +1,45 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="robots" content="noindex">
-  <title>Page not found — Muhammad Usama</title>
-  <link rel="icon" href="/Portfolio/assets/mark.svg">
-  <script src="/Portfolio/js/theme-init.js?v=20261220"></script>
-  <link rel="stylesheet" href="/Portfolio/css/chrome.css?v=20261220">
-  <link rel="stylesheet" href="/Portfolio/css/site.css?v=20261220">
-  <style>main{display:grid;align-content:center;min-height:100svh;padding-block:40px;max-width:660px}.code{font:600 20px var(--mono);color:var(--link)}h1{font-size:clamp(46px,7vw,90px);text-wrap:balance}.row{display:flex;flex-wrap:wrap;gap:16px;margin-top:26px}</style>
+  <title>404 | Page not found | Muhammad Usama</title>
+  <link rel="icon" href="/Portfolio/assets/mark.svg?v=mu3" type="image/svg+xml">
+  <script src="/Portfolio/js/theme-init.js?v=mu3"></script>
+  <link rel="stylesheet" href="/Portfolio/css/chrome.css?v=mu3">
+  <link rel="stylesheet" href="/Portfolio/css/site.css?v=mu3">
+  <link rel="stylesheet" href="/Portfolio/css/error.css?v=mu3">
 </head>
 <body>
-  <main class="wrap">
-    <div class="code">404</div>
-    <h1>Page not found<span class="period">.</span></h1>
-    <p>The page may have moved. You can find the full list of projects in the archive.</p>
-    <div class="row">
-      <a class="button primary" href="/Portfolio/">Back to the portfolio</a>
-      <a class="button outline" href="/Portfolio/#archive">Browse all projects</a>
+  <header class="wrap error-head">
+    <a href="/Portfolio/"><svg aria-hidden="true"><use href="/Portfolio/assets/icons.svg?v=mu3#mark"/></svg> Muhammad Usama</a>
+  </header>
+  <main class="wrap error-main">
+    <svg class="error-number" viewBox="0 0 506 218" role="img" aria-label="Error 404">
+      <defs>
+        <path id="four" d="M2 112 77 2H137V129H158V169H137V216H91V169H2ZM40 129H91V53Z"/>
+        <pattern id="hatching" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(31)">
+          <path d="M2 0V8" stroke-width="4" stroke="currentColor"/>
+        </pattern>
+      </defs>
+      <g fill="currentColor" fill-rule="evenodd">
+        <use href="#four"/>
+        <path d="M175 47 220 2H286L331 47V171L286 216H220L175 171ZM221 63V155L239 173H267L285 155V63L267 45H239Z" fill="url(#hatching)" stroke="currentColor"/>
+        <use href="#four" x="346"/>
+      </g>
+    </svg>
+    <div class="error-copy">
+      <h1>Page not found</h1>
+      <p>The page may have moved. You can find the full list of projects in the archive.</p>
+      <div class="row">
+        <a class="button primary" href="/Portfolio/">Back to the portfolio</a>
+        <a href="/Portfolio/#archive">Browse all projects</a>
+      </div>
     </div>
   </main>
-  <script src="/Portfolio/js/not-found.js?v=20261103"></script>
+  <script src="/Portfolio/js/not-found.js?v=mu3"></script>
 </body>
 </html>

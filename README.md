@@ -1,4 +1,4 @@
-# Muhammad Usama — Senior Full-Stack & AI Engineer
+# Muhammad Usama | Senior Full-Stack & AI Engineer
 
 [Portfolio](https://muhammadusama64874.github.io/Portfolio/) · [CV](https://muhammadusama64874.github.io/Portfolio/cv.html) · [Workflow library](https://muhammadusama64874.github.io/Portfolio/n8n-hub.html)
 
@@ -16,11 +16,12 @@ node scripts/serve.mjs
 
 Open http://127.0.0.1:3300/Portfolio/ and stop the server with Ctrl+C. The server only listens on the local loopback address. Set the PORT environment variable to use a different port.
 
-## Motion and the portrait
+## Motion and the MU mark
 
-Drag across the portrait to turn the folded ring. The corner button pauses and resumes the animation. A still frame keeps the illustration visible when WebGL 2 is unavailable, scripts are disabled, reduced motion is requested or the browser reports data saving. The renderer stops when the portrait leaves the viewport, the tab goes into the background or a dialog opens.
+Drag the MU mark to turn it. Use Wireframe to see the mesh or the pause button to freeze the model. A still frame keeps the same composition when WebGL 2 is unavailable, scripts are disabled, reduced motion is requested or the browser reports data saving. Rendering stops when the mark leaves the viewport, the tab goes into the background or a dialog opens.
 
-- `src/kinetic.js` builds the sculpture with Three.js. The vertex shader folds a parametric surface around a circle and derives the lighting normals from neighbouring samples.
+- `src/kinetic.js` extrudes the owner's two letterforms and dot into separate metal faces, ribs and inserts. View-space lighting responds to rotation.
+- Run `node scripts/render-art.mjs` with the preview server running to refresh the static render, sharing image and favicons from the same assets. The render script uses the same browser and port settings as the motion checks.
 - `src/motion.js` handles Motion transitions, the pointer and touch controls, and the optional renderer. Only the homepage loads this module.
 - The compiled ES modules and library notices in `js/dist/` ship with GitHub Pages. To change them, run `npm ci` and `npm run build` after editing the source. Commit the source and compiled output together.
 - To test the animation, run `npx playwright install chromium --only-shell` if needed. Start `npm run preview` in one terminal and run `npm run test:motion` in another. Set the same PORT in both terminals for a custom preview port.
@@ -42,7 +43,7 @@ Drag across the portrait to turn the folded ring. The corner button pauses and r
 - `cv.html` and `Muhammad-Usama-CV.pdf` are the screen and PDF versions of the same résumé. Check both when updating roles or dates. Keep the email address consistent with `meta.email`.
 - Review workflow exports for credentials, private hosts, contact information and run data before updating `js/workflows-data.js`. The example library displays a connected path and a full node list. Exported templates are inactive and require configuration.
 - The archive preserves the local Windows XP build and Commander Safeguard web museum. Do not change their nested paths.
-- Geist and Geist Mono are served locally. Their SIL Open Font License texts are in `assets/fonts/`. The Chef Academy case uses the [course photograph](https://www.chefacademyoflondon.com/wp-content/uploads/2026/05/professional-chef-course-1.webp) and [academy logo](https://www.chefacademyoflondon.com/wp-content/plugins/chef-academy-responsive-media/assets/academy-logo-320.webp) from the academy's public site.
+- Space Grotesk, Geist and Geist Mono are served locally. Their SIL Open Font License texts are in `assets/fonts/`. The Chef Academy case uses the [course photograph](https://www.chefacademyoflondon.com/wp-content/uploads/2026/05/professional-chef-course-1.webp) and [academy logo](https://www.chefacademyoflondon.com/wp-content/plugins/chef-academy-responsive-media/assets/academy-logo-320.webp) from the academy's public site.
 - The portrait is the original headshot. The initials and decorative handwritten name are drawn for this site. The social preview is `assets/images/usama-preview.png`.
 
 ## Before publishing

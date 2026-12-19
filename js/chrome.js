@@ -1,7 +1,7 @@
 import { initPointer } from './pointer.js?v=20261220-ai1';
 
 // Shared header. The home page has static navigation for first paint and no-JS visitors.
-export const icon = name => `<svg aria-hidden="true"><use href="./assets/icons.svg?v=ai1#${name}"/></svg>`;
+export const icon = name => `<svg aria-hidden="true"><use href="./assets/icons.svg?v=mu3#${name}"/></svg>`;
 
 export function initChrome({ current = 'home', forceTheme } = {}) {
   initPointer();
@@ -11,7 +11,7 @@ export function initChrome({ current = 'home', forceTheme } = {}) {
       ['ai','./index.html#ai','Applied AI'], ['work','./index.html#work','Work'], ['automation','./n8n-hub.html','Workflows'],
       ['archive','./index.html#archive','Archive'], ['profile','./profile.html','Profile'], ['cv','./cv.html','CV']
     ];
-    document.body.insertAdjacentHTML('afterbegin', `<header class="nav" id="nav"><div class="nav-inner">
+    document.querySelector('main').insertAdjacentHTML('beforebegin', `<header class="nav" id="nav"><div class="nav-inner">
       <a class="logo" href="./index.html" aria-label="Muhammad Usama, home">${icon('mark')}</a>
       <nav id="menu" aria-label="Main">${links.map(([key,href,text]) =>
         `<a href="${href}" ${current === key ? 'aria-current="page"' : ''}>${text}</a>`).join('')}</nav>
@@ -19,7 +19,7 @@ export function initChrome({ current = 'home', forceTheme } = {}) {
         <button type="button" class="icon-btn theme" aria-label="Switch theme" ${forceTheme ? 'hidden' : ''}>
           <svg aria-hidden="true"><use class="moon" href="./assets/icons.svg?v=ai1#moon"/><use class="sun" href="./assets/icons.svg?v=ai1#sun"/></svg>
         </button>
-        <a class="talk" href="./index.html#contact">Let’s talk ${icon('up-right')}</a>
+        <a class="talk" href="./index.html#contact">Get in touch ${icon('up-right')}</a>
         <button type="button" class="icon-btn menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
       </div></div></header>`);
   }

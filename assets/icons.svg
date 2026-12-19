@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg">
 <symbol id="mark" viewBox="0 0 76 33">
   <path fill="currentColor" stroke="none" d="M0 32 6 1h8l6 17L32 1h9l-6 31h-8l3.4-17.1L19 30h-2L11.5 15 8 32zM44 1h8l-3.2 17.5c-.9 4.5.3 6.4 4.3 6.4s6.1-2.1 6.9-6.4L63.4 1h8l-3.6 18.6C66.2 28.3 61 33 52.1 33 43.5 33 39 28.4 40.6 19z"/>
-  <circle fill="#476eff" stroke="none" cx="72" cy="28.5" r="4"/>
+  <circle fill="var(--dot,#476eff)" stroke="none" cx="72" cy="28.5" r="4"/>
 </symbol>
 <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
 <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18M4 13l8 8 8-8"/></symbol>

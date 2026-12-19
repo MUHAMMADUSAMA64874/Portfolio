@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,117 +13,38 @@
   <meta property="og:title" content="Muhammad Usama | Senior Full-Stack &amp; AI Engineer">
   <meta property="og:description" content="Selected projects and experience in AI document search, computer vision, web applications and automation. Available for positions in Karachi and remote teams.">
   <meta property="og:url" content="https://muhammadusama64874.github.io/Portfolio/cv.html">
-  <meta property="og:image" content="https://muhammadusama64874.github.io/Portfolio/assets/images/usama-preview.png?v=ai1">
+  <meta property="og:image" content="https://muhammadusama64874.github.io/Portfolio/assets/images/usama-preview.png?v=mu3">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="./assets/mark.svg?v=ai1" type="image/svg+xml">
-  <link rel="stylesheet" href="./css/chrome.css?v=20261220-ai1">
-  <link rel="stylesheet" href="./css/pointer.css?v=20261220-ai1">
-  <script src="./js/theme-init.js?v=20261220-ai1"></script>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg, #f7f9fe); }
-    .cv-tools {
-      max-width: 210mm; margin: 0 auto; padding: 104px 0 16px; display: flex; align-items: center;
-      gap: 10px; flex-wrap: wrap; font: 600 14px/1.2 var(--f-body, system-ui, sans-serif);
-      color: var(--text, currentColor);
-    }
-    .cv-tools a, .cv-tools button {
-      display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 18px;
-      font: inherit; color: inherit; cursor: pointer; border-radius: 24px; text-decoration: none;
-      background: transparent; border: 1px solid currentColor;
-    }
-    .cv-tools a:first-child { margin-right: auto; padding-left: 0; border: none; }
-    .cv-tools .cv-download { color: var(--bg, white); background: var(--text, #181918); border-color: transparent; }
-    .cv-tools :is(a,button):hover { text-decoration: underline; text-underline-offset: 3px; }
-    .cv-tools :focus-visible, .cv-page :focus-visible { outline: 3px solid #244bea; outline-offset: 3px; }
-    .cv-page {
-      --ink: #101529; --soft: #47536c; --rule: #c8d1e3; --signal: #244bea;
-      width: 210mm; min-height: 297mm; padding: 13mm 15mm 11mm; margin: 0 auto 8mm;
-      display: flex; flex-direction: column; background: #fff; color: var(--ink); color-scheme: light;
-      font: 400 11.2pt/1.32 Calibri, "Segoe UI", sans-serif; box-shadow: 0 4px 30px #10152910;
-      border: 1px solid var(--rule);
-    }
-    .cv-page :is(h1,h2,h3,p,ul) { margin: 0; padding: 0; }
-    .cv-page a { color: inherit; text-decoration: underline; text-decoration-color: #849fec; text-underline-offset: .14em; text-decoration-thickness: 1px; }
-    .cv-page a:hover { color: #183cc6; }
-    .cv-page h1 { font: 700 33pt/1.12 "Segoe UI", sans-serif; letter-spacing: -.05em; }
-    .cv-page h1::after { content: "."; color: var(--signal); }
-    .cv-role { color:#1b40c0; font-size: 14pt; font-weight: 700; }
-    .cv-page .cv-contacts { margin: 3mm 0 0; display: flex; flex-wrap: wrap; gap: 1mm 6mm; font-size: 10.5pt; }
-    .cv-contacts > :first-child { flex-basis: 100%; }
-    .cv-page .cv-summary { margin-top: 4mm; padding-top: 4mm; border-top: 1.5pt solid var(--ink); }
-    .cv-page section { margin-top: 5mm; }
-    .cv-page h2 {
-      color: #193eb8; display: flex; align-items: center; gap: 2.2mm; margin-bottom: 2.6mm;
-      font: 700 10.5pt/1.25 Consolas, monospace; text-transform: uppercase; letter-spacing: .08em;
-    }
-    .cv-page h2::before { content: ""; width: 4mm; border-top: 2pt solid var(--signal); }
-    .cv-page h2::after { content: ""; flex: 1; border-top: 1px solid var(--rule); }
-    .cv-page article + article { margin-top: 3.4mm; }
-    .cv-page h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 3mm; font: 700 12.2pt/1.26 Calibri, "Segoe UI", sans-serif; }
-    .cv-page small { color: var(--soft); font-weight: 400; font-size: 10.5pt; white-space: nowrap; }
-    .cv-page .cv-company { color: var(--soft); font-size: 10.7pt; }
-    .cv-page ul { margin: 1mm 0 0; padding-left: 4.5mm; }
-    .cv-page li::marker { color: var(--signal); }
-    .cv-page li + li { margin-top: .6mm; }
-    .cv-skills p + p, .cv-credentials p + p { margin-top: 1mm; }
-    .cv-page footer, .cv-page .cv-running {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 5px;
-      color: var(--soft); font: 400 10pt/1.25 Calibri, "Segoe UI", sans-serif;
-    }
-    .cv-page .cv-running { color: var(--ink); font-size: 11.5pt; }
-    .cv-page footer { margin-top: auto; padding-top: 5mm; }
-    .cv-page footer > span { white-space: nowrap; }
-    @media screen and (max-width: 840px) {
-      .cv-page { width: 100%; min-height: 0; margin: 0; border: none; padding: 26px max(18px, 5vw); box-shadow: none; }
-      .cv-page + .cv-page { padding-top: 0; }
-      .cv-page .cv-running, .cv-page footer { display: none; }
-      .cv-page h1 { font-size: clamp(1.8rem, 8vw, 2.7rem); }
-      .cv-page h3 { flex-direction: column; gap: 1px; }
-      .cv-page h2 { flex-wrap: wrap; }
-      .cv-page :is(p,li) { font-size: 16px; line-height: 1.45; }
-      .cv-page .cv-contacts { row-gap: 6px; }
-      .cv-page .cv-contacts a { overflow-wrap: anywhere; display: inline-flex; align-items: center; min-height: 32px; }
-      .cv-page .cv-company { margin-bottom: 1mm; }
-      .cv-tools { padding: 94px 5vw 12px; }
-      .cv-tools a, .cv-tools button { padding: 0 12px; }
-    }
-    @media screen and (max-width: 400px) {
-      .cv-tools { font-size: 13px; gap: 7px; }
-      .cv-tools .cv-download { gap: 6px; }
-      .cv-tools .cv-download svg { display: none; }
-    }
-    @page { size: A4; margin: 12mm 14mm; }
-    @media print {
-      html, body { background: white !important; color-scheme: light; }
-      body > :not(main) { display: none !important; }
-      .cv-page {
-        display: flex; padding: 0; width: auto; min-height: 271mm; margin: 0; border: none; box-shadow: none;
-        font-size: 10.7pt; line-height: 1.26; print-color-adjust: exact; -webkit-print-color-adjust: exact;
-      }
-      .cv-page + .cv-page { break-before: page; }
-      .cv-page h2 { break-after: avoid; }
-      .cv-page h3 { font-size: 11.4pt; }
-      .cv-page article { break-inside: avoid; }
-      .cv-page article + article { margin-top: 3mm; }
-      .cv-page + .cv-page article + article { margin-top: 4mm; }
-      .cv-page section { margin-top: 4mm; }
-      .cv-page h2 { margin-bottom: 2.5mm; }
-      .cv-page :is(.cv-company,small,.cv-contacts) { font-size: 9.5pt; }
-    }
-  </style>
-  <script src="./js/protect.js?v=20261103" defer></script>
+  <meta name="theme-color" content="#10110f">
+  <link rel="icon" href="./assets/mark.svg?v=mu3" type="image/svg+xml">
+  <script src="./js/theme-init.js?v=mu3"></script>
+  <link rel="stylesheet" href="./css/chrome.css?v=mu3">
+  <link rel="stylesheet" href="./css/pointer.css?v=mu3">
+  <link rel="stylesheet" href="./css/cv.css?v=mu3">
+  <noscript><style>#print-cv { display:none }</style></noscript>
+  <script src="./js/protect.js?v=mu3" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="cv-tools">
-    <a href="./profile.html">Full profile</a>
-    <button type="button" id="print-cv">Print</button>
-    <a class="cv-download" href="./Muhammad-Usama-CV.pdf" download>Download PDF<svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><use href="./assets/icons.svg?v=ai1#download"></use></svg></a>
+    <a href="./profile.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Full profile</a>
+    <button type="button" id="print-cv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg>Print</button>
+    <a class="cv-download" href="./Muhammad-Usama-CV.pdf" download>Download PDF<svg aria-hidden="true"><use href="./assets/icons.svg?v=mu3#download"></use></svg></a>
   </div>
 
   <main id="main">
     <div class="cv-page">
-      <header>
+      <header class="cv-heading">
+        <nav class="cv-index" aria-label="CV sections">
+          <p>Curriculum vitae</p>
+          <a href="#applied-ai">Applied AI projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#skills">Technical skills</a>
+          <a href="#applications">Vision and web apps</a>
+          <a href="#earlier">Earlier experience</a>
+          <a href="#education">Education and languages</a>
+          <a href="#certifications">Certifications</a>
+        </nav>
         <h1>Muhammad Usama</h1>
         <p class="cv-role">Senior Full-Stack &amp; AI Engineer</p>
         <div class="cv-contacts">
@@ -138,7 +59,7 @@
 
       <p class="cv-summary">I build AI search tools, reporting systems and web apps. Since January 2021, my client work has included 81+ automation workflows and a six-language migration for Chef Academy of London.</p>
 
-      <section>
+      <section id="applied-ai">
         <h2>Applied AI projects</h2>
         <article>
           <h3><a href="https://muhammadusama64874.github.io/Portfolio/n8n-hub.html#vector-database-b03d8a39">PDF question answering</a><small>Gemini · Supabase · Claude</small></h3>
@@ -150,7 +71,7 @@
         </article>
       </section>
 
-      <section>
+      <section id="experience">
         <h2>Professional experience</h2>
         <article>
           <h3><span>AI Automation &amp; Full-Stack Developer</span><small>Feb 2026 - Present</small></h3>
@@ -183,20 +104,20 @@
         </article>
       </section>
 
-      <section class="cv-skills">
+      <section id="skills" class="cv-skills">
         <h2>Technical skills</h2>
-        <p><strong>Applied AI</strong> · RAG, embeddings, vector search, LLM agents, Gemini, Claude, OpenAI, Ollama</p>
-        <p><strong>Computer vision</strong> · MediaPipe, TensorFlow Lite, CameraX</p>
-        <p><strong>Full stack</strong> · Python, JavaScript, React, Node.js, PHP, Laravel, MySQL, PostgreSQL, MongoDB</p>
-        <p><strong>Integration</strong> · REST, GraphQL, webhooks, n8n, Make.com, Google Workspace APIs, Git, Docker</p>
-        <p><strong>Commerce</strong> · WordPress, WooCommerce, Shopify, Liquid, Stripe</p>
+        <p><strong>Applied AI</strong> RAG, embeddings, vector search, LLM agents, Gemini, Claude, OpenAI, Ollama</p>
+        <p><strong>Computer vision</strong> MediaPipe, TensorFlow Lite, CameraX</p>
+        <p><strong>Full stack</strong> Python, JavaScript, React, Node.js, PHP, Laravel, MySQL, PostgreSQL, MongoDB</p>
+        <p><strong>Integration</strong> REST, GraphQL, webhooks, n8n, Make.com, Google Workspace APIs, Git, Docker</p>
+        <p><strong>Commerce</strong> WordPress, WooCommerce, Shopify, Liquid, Stripe</p>
       </section>
       <footer><a href="https://muhammadusama64874.github.io/Portfolio/">muhammadusama64874.github.io/Portfolio</a><span>01 / 02</span></footer>
     </div>
 
     <div class="cv-page">
       <header class="cv-running"><strong>Muhammad Usama · Full-Stack &amp; AI Engineering</strong><a href="mailto:tahir12721@gmail.com">tahir12721@gmail.com</a></header>
-      <section>
+      <section id="applications">
         <h2>Computer vision and web applications</h2>
         <article>
           <h3><a href="https://muhammadusama64874.github.io/Portfolio/#project-asl-gesture-interpreter">ASL hand recognition</a><small>Android · Kotlin · TensorFlow Lite</small></h3>
@@ -220,7 +141,7 @@
         </article>
       </section>
 
-      <section>
+      <section id="earlier">
         <h2>Earlier experience</h2>
         <article>
           <h3><span>WordPress Developer</span><small>Jul 2024 - Jul 2025</small></h3>
@@ -244,13 +165,13 @@
         </article>
       </section>
 
-      <section class="cv-credentials">
+      <section id="education" class="cv-credentials">
         <h2>Education and languages</h2>
         <h3><span>BS Computer Science</span><small>2022 - 2026</small></h3>
         <p>Karachi Institute of Economics &amp; Technology (KIET) · Graduated 2026 · CGPA 3.23 / 4.00</p>
         <p>English (professional working proficiency) · Urdu (native)</p>
       </section>
-      <section class="cv-credentials">
+      <section id="certifications" class="cv-credentials">
         <h2>Selected certifications</h2>
         <p><a href="https://www.coursera.org/account/accomplishments/verify/4HVBIOSDLLRH">Building Web Applications in PHP</a> · University of Michigan, 2025</p>
         <p><a href="https://www.coursera.org/account/accomplishments/verify/M8KWDA8FYFXH">Python Basics</a> · University of Michigan, 2025</p>
@@ -259,6 +180,10 @@
       <footer><a href="https://muhammadusama64874.github.io/Portfolio/#archive">muhammadusama64874.github.io/Portfolio/#archive</a><span>02 / 02</span></footer>
     </div>
   </main>
-  <script type="module" src="./js/page-cv.js?v=20261220-ai1"></script>
+  <nav class="cv-end" aria-label="CV navigation">
+    <a href="./index.html#archive">Project archive <svg aria-hidden="true"><use href="./assets/icons.svg?v=mu3#up-right"/></svg></a>
+    <a href="#main">Back to top <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg></a>
+  </nav>
+  <script type="module" src="./js/page-cv.js?v=mu3"></script>
 </body>
 </html>

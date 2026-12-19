@@ -45,15 +45,12 @@ async function compareFrames(page, target, moving, isolated = true) {
 }
 
 async function checkFallback(print) {
-  // The photo may be an SVG <image> inside the clipped portrait or an HTML image.
-  const photo = print.locator('svg.cutout image');
+  const photo = print.locator('.art-stage img');
   await expect(photo).toBeVisible();
   assert(await photo.evaluate(async element => {
-    const image = element instanceof HTMLImageElement ? element : new Image();
-    if (image !== element) image.src = element.href.baseVal;
-    await image.decode();
-    return image.naturalWidth > 0 && element.checkVisibility({ opacityProperty: true });
-  }), 'The static portrait should contain a visible, decoded photo');
+    await element.decode();
+    return element.naturalWidth > 0 && element.checkVisibility({ opacityProperty: true });
+  }), 'The static fallback should contain a visible, decoded monogram');
 }
 
 async function check(browser, scenario) {
@@ -131,6 +128,8 @@ async function check(browser, scenario) {
     if (reduced || noJS) assert.deepEqual(opening, []);
     else if (opening.length) assert(opening.includes('cover-limit'), 'The cover needs a CSS fallback');
     if (dark) {
+      await page.getByRole('button', { name: 'Switch to light mode' }).click();
+      await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
       await page.getByRole('button', { name: 'Switch to dark mode' }).click();
       await expect(page.getByRole('button', { name: 'Switch to light mode' })).toBeVisible();
       await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
@@ -176,6 +175,13 @@ async function check(browser, scenario) {
       await pause.click();
       await expect(play).toBeVisible();
       await compareFrames(page, canvas, false);
+      const wire = page.getByRole('button',{name:'Wireframe'});
+      const solid = await canvas.screenshot();
+      await wire.click();
+      await expect(wire).toHaveAttribute('aria-pressed','true');
+      assert(!solid.equals(await canvas.screenshot()), 'Mesh view must change the canvas');
+      await wire.click();
+      await expect(wire).toHaveAttribute('aria-pressed','false');
       await play.click();
       await expect(pause).toBeVisible();
       await compareFrames(page, canvas, true);
@@ -183,8 +189,9 @@ async function check(browser, scenario) {
     if (!noJS) {
       const bounds = await page.evaluate(() => {
         const box = selector => document.querySelector(selector).getBoundingClientRect();
-        return [box('#name').bottom <= box('.portrait').top,
-          box('.networks').right <= box('.guide').left,
+        return [innerWidth <= 760 ? box('.intro').bottom <= box('.portrait').top : box('#name').right <= box('.portrait').left+1,
+          box('.location').right <= box('.guide').left,
+          box('.guide').right <= box('.networks').left,
           box('.guide').right <= innerWidth];
       });
       assert(bounds.every(Boolean), 'Cover elements must not overlap');
