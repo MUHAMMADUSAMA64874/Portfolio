@@ -189,7 +189,7 @@
 /* Work is sequenced by the problem each build solves. */
 .showcase{counter-reset:case;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:4.5%;row-gap:clamp(42px,5.6vw,90px)}
 .case{counter-increment:case;position:relative;min-width:0}
-.case:nth-child(2n){margin-top:clamp(48px,6.25vw,105px)}
+.case:nth-child(2n+3){margin-top:clamp(48px,6.25vw,105px)}
 .cover{display:block;position:relative;aspect-ratio:1.665;overflow:hidden;background:var(--quiet);border-radius:3px;isolation:isolate}
 .cover img:first-child{width:100%;height:100%;object-fit:cover;transition:transform .52s cubic-bezier(.18,.78,.22,1)}
 .case:has(:is(.cover,h3 a,.case-links a:first-child):hover) .cover img:first-child{transform:scale(1.04)}
@@ -197,6 +197,14 @@
 .power{background:#b8bdae}
 .cover.power img:first-child{width:87%;height:auto;margin:7% auto 0}
 .case .eyebrow{margin-block:24px 13px}
+.workshop{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:center;gap:4.5%}
+.workshop .cover{aspect-ratio:8/5;background:#102337}
+.workshop .eyebrow{margin-top:0}
+.workshop .exploded{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .workshop .exploded{transition:opacity .4s ease}
+  .workshop .cover:is(:hover,:focus-visible) .exploded{opacity:1}
+}
 .case .eyebrow:before{content:"W." counter(case,decimal-leading-zero);color:var(--accent);border-right:1px solid var(--line-2);padding-right:12px;margin-right:2px}
 .case h3{font-size:clamp(28px,3.05vw,48px)}
 .case h3 a:hover{color:var(--link)}
@@ -235,9 +243,17 @@
   #experience .company{grid-row:span 2}
   #experience .job p{grid-column:2}
 }
+@media(min-width:761px) and (max-width:950px){
+  .workshop{grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);gap:3.5%}
+  .workshop .eyebrow{font-size:11px;margin-bottom:10px}
+  .workshop h3+p{margin:10px 0 5px}
+  .workshop .case-links{gap:0 16px}
+  .workshop .case-links a{font-size:14px}
+}
 @media(max-width:760px){
   .showcase{grid-template-columns:minmax(0,1fr)}
-  .case:nth-child(2n){margin:0}
+  .case:nth-child(2n+3){margin:0}
+  .workshop{display:block}
   .case .eyebrow{margin:16px 0 10px;font-size:11px}
   .case h3+p{margin:10px 0 5px}
   .case-links{gap:0 16px}

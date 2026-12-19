@@ -1,5 +1,10 @@
 // The media and technologies come from data.js. Keep the decisions tied to a specific build.
 export const cases = {
+  'seercon': [
+    ['Inside the frame', 'From above, the roof trusses hide much of the crane. I made the trusses lift together so visitors can trace the rails along the columns and see where the hoist sits on the bridge.'],
+    ['Moving parts', 'I linked the hoist cables to the hook so they extend as it descends. Two exhaust fans turn behind fixed guards on the back wall. Visitors can pause the machinery to inspect the details.'],
+    ['The same two views without WebGL', 'I rendered both views from the same scene as WebP images. The view switch still works if the browser can’t run the 3D renderer.']
+  ],
   'chef-academy': [
     ['Six languages, one migration', 'A course could have several legacy addresses, and the same slug could mean something different in another language. I mapped 3,474 Joomla URLs to redirect targets and resolved 26 conflicts between translated routes and taxonomies in Polylang.'],
     ['A booking belongs to an intake', 'I made the selected course date determine which form a student sees. Available dates lead to enrolment. A full date opens a waitlist, and the plugin alerts staff when five requests are pending.'],

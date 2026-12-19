@@ -18,9 +18,28 @@ test('Each featured link has a case, a project and supporting screenshots', () =
     assert.ok(cases[id].length >= 2);
   }
 });
+test('Seercon leads Selected work and the archive with both workshop views', () => {
+  const [first] = projects;
+  assert.equal(first.id, 'seercon');
+  assert.equal(first.featured, true);
+  assert.equal(first.status, 'live');
+  assert.equal(first.link, 'http://seercon.com/');
+  assert.equal(first.secondaryLink?.url, first.link + 'services/#industrial-steelwork');
+  const card = read('index.html').split('id="featured">')[1].split('</article>')[0];
+  assert.ok(card.includes('href="#project-seercon"'));
+  for (const url of [first.link, first.secondaryLink.url]) assert.ok(card.includes('href="' + url + '"'));
+  assert.notEqual(first.image, first.gallery[0].src);
+  for (const src of [first.image, first.gallery[0].src]) {
+    assert.ok(card.includes('src="./' + src + '"') && existsSync(new URL(src,site)), src);
+  }
+});
 test('Project links match public availability', () => {
   for (const p of projects) {
-    if (p.status === 'live') assert.match(p.link, /^https:\/\//, p.id);
+    // Seercon's public TLS certificate is untrusted. Keep this exception limited to its exact URL.
+    if (p.status === 'live' && p.id !== 'seercon') {
+      assert.match(p.link, /^https:\/\//, p.id);
+      if (p.secondaryLink) assert.match(p.secondaryLink.url, /^https:\/\//, p.id);
+    }
     if (['preview','down'].includes(p.status)) assert.ok(!p.link,p.id);
     if (p.link?.startsWith('./')) assert.ok(existsSync(new URL(p.link,site)),p.id);
   }

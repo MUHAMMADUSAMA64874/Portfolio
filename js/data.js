@@ -100,6 +100,24 @@ export const experience = [
 export const projects = [
   // ── Featured flagship work ──────────────────────────────────────────────
   {
+    id: 'seercon',
+    title: 'Seercon Engineering & Trading',
+    subtitle: 'Interactive 3D steel workshop',
+    category: 'WordPress & CMS',
+    status: 'live',
+    verified: '2026-12-20',
+    featured: true,
+    role: 'WordPress & 3D developer',
+    summary: 'I modelled a steel workshop in Three.js and integrated it into Seercon’s WordPress services page. The exploded view lifts the roof to reveal the crane and its supports.',
+    tech: ['Three.js', 'WebGL', 'JavaScript', 'WordPress', 'PHP'],
+    image: 'assets/images/seercon-workshop.webp',
+    imageCaption: 'Assembled',
+    gallery: [{ src: 'assets/images/seercon-exploded.webp', caption: 'Exploded' }],
+    link: 'http://seercon.com/',
+    linkLabel: 'Visit Seercon',
+    secondaryLink: { url: 'http://seercon.com/services/#industrial-steelwork', label: 'Try the 3D model' }
+  },
+  {
     id: 'n8n-workflow-hub',
     title: 'Reporting automation at Decotechs',
     subtitle: 'AI reporting, PDF search and document extraction',
@@ -141,6 +159,7 @@ export const projects = [
     thumb: 'assets/images/thumbs/chefacademyonline.webp',
     link: 'https://www.chefacademyoflondon.com/en/course/professional-chef-course/',
     linkLabel: 'View London course',
+    secondaryLink: { url: 'https://www.chefacademyonline.co.uk/', label: 'Online academy' },
     gallery: [{ src: 'assets/images/chefacademyonline.webp', caption: 'Online academy' }, { src: 'assets/images/chef-academy-booking.webp', caption: 'Booking plugin' }]
   },
   {

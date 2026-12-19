@@ -1,4 +1,4 @@
-import { experience, certifications } from './data.js?v=20261220-ai1';
+import { experience, certifications } from './data.js?v=20261220-seercon';
 
 export const esc = text => String(text ?? '').replace(/[&<>"']/g, c =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

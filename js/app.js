@@ -1,8 +1,8 @@
 import { initChrome, icon } from './chrome.js?v=mu3';
-import { meta, projects, categories, categoryShort, statusMeta } from './data.js?v=20261220-ai1';
+import { meta, projects, categories, categoryShort, statusMeta } from './data.js?v=20261220-seercon';
 import { mountBookingExample } from './booking-example.js?v=20261220';
-import { cases } from './cases.js?v=20261220';
-import { renderProfileSections, esc } from './profile-sections.js?v=mu3';
+import { cases } from './cases.js?v=20261220-seercon';
+import { renderProfileSections, esc } from './profile-sections.js?v=mu4';
 
 import { initPlate } from './ai-plate.js?v=mu3';
 import { initMouseGuide } from './mouse.js?v=mu3';
@@ -140,11 +140,12 @@ function renderProject(project) {
   const sections = cases[project.id];
   const story = sections ? sections.map(([heading, text]) => `<h3>${esc(heading)}</h3><p>${esc(text)}</p>`).join('') :
     project.highlights?.length ? `<ul>${project.highlights.map(line => '<li>'+esc(line)+'</li>').join('')}</ul>` : '';
-  shots = [{src:project.image,caption:'Overview'}, ...(project.gallery || [])];
+  shots = [{src:project.image,caption:project.imageCaption || 'Overview'}, ...(project.gallery || [])];
   const gallery = shots.length > 1 ? `<div class="shots" role="group" aria-label="Project images">${shots.map((s,i) =>
     `<button type="button" data-index="${i}" aria-pressed="${i===0}">${esc(s.caption)}</button>`).join('')}</div>` : '';
   const link = project.link && project.status !== 'down' ? `<a class="button primary" href="${esc(project.link)}" target="_blank" rel="noopener">${esc(project.linkLabel || 'Open project')} ${icon('up-right')}</a>` : '';
-  const other = project.id === 'chef-academy' ? '<a class="text-link" target="_blank" rel="noopener" href="https://www.chefacademyonline.co.uk/">Online academy ↗</a>' : '';
+  const secondary = project.secondaryLink;
+  const other = secondary ? `<a class="text-link" target="_blank" rel="noopener noreferrer" href="${esc(secondary.url)}">${esc(secondary.label)} ${icon('up-right')}</a>` : '';
   const check = ['live','staging','down','preview'].includes(project.status) ? ' · Last check ' + (project.verified || meta.lastAudit) : '';
   $('#position').textContent = (index + 1) + ' / ' + list.length;
   dialog.querySelectorAll('.prev,.next').forEach(btn => { btn.hidden = list.length < 2; });
