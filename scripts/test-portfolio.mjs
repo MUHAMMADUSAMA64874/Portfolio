@@ -56,6 +56,35 @@ test('Public pages and certificates use shipped assets', () => {
     assert.match(c.url,/^https:\/\//);
   }
 });
+test('Public pages ship matching Open Graph and X cards without JavaScript', () => {
+  const base = 'https://muhammadusama64874.github.io/Portfolio/';
+  const titles = new Set();
+  for (const file of ['index.html','profile.html','cv.html','n8n-hub.html']) {
+    const head = read(file).split('</head>')[0];
+    const url = file === 'index.html' ? base : base + file;
+    assert.ok(head.includes('<link rel="canonical" href="' + url + '">'),file);
+    const tags = new Map();
+    for (const [,key,value] of head.matchAll(/<meta (?:property|name)="((?:og|twitter):[^"]+)" content="([^"]*)"/g)) {
+      assert.ok(!tags.has(key) && value.trim(),file+' '+key);
+      tags.set(key,value);
+    }
+    assert.equal(tags.get('og:url'),url);
+    assert.ok(tags.has('og:type') && tags.has('og:site_name'),file);
+    assert.equal(tags.get('twitter:card'),'summary_large_image');
+    for (const field of ['title','description','image','image:alt']) {
+      assert.ok(tags.has('og:'+field),file+' '+field);
+      assert.equal(tags.get('twitter:'+field),tags.get('og:'+field),file+' '+field);
+    }
+    titles.add(tags.get('og:title'));
+    const image = tags.get('og:image');
+    assert.ok(image.startsWith(base+'assets/images/'),file);
+    const png = readFileSync(new URL(image.slice(base.length),site));
+    assert.equal(tags.get('og:image:type'),'image/png');
+    assert.equal(tags.get('og:image:width'),String(png.readUInt32BE(16)));
+    assert.equal(tags.get('og:image:height'),String(png.readUInt32BE(20)));
+  }
+  assert.equal(titles.size,4);
+});
 test('An open intake allows enrolment. The fifth pending request triggers an alert', () => {
   assert.equal(bookingPath(2,0)[1],'Enrolment form');
   assert.equal(bookingPath(0,1)[1],'Waitlist form');
