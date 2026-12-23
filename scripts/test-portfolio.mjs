@@ -136,3 +136,17 @@ test('Shared workflow authentication headers use expressions or placeholders', (
     }
   }
 });
+
+test('Home, profile and CV link each merged contribution to the upstream pull request', () => {
+  const expected = [
+    'https://github.com/devlikeapro/waha/pull/2425',
+    'https://github.com/miqdadbadjuber/anti-slop/pull/83',
+    'https://github.com/miqdadbadjuber/anti-slop/pull/87'
+  ];
+  for (const file of ['index.html', 'profile.html', 'cv.html']) {
+    const section = read(file).split('id="open-source"')[1]?.split('</section>')[0];
+    assert.ok(section?.includes('Open Source Contributor'), file);
+    const urls = [...section.matchAll(/href="(https:\/\/github\.com\/[^"]+\/pull\/\d+)"/g)].map(m => m[1]);
+    assert.deepEqual(urls.sort(), expected, file);
+  }
+});

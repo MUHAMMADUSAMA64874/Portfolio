@@ -146,9 +146,9 @@ a { color:inherit; text-underline-offset:.18em; text-decoration-thickness:1px }
 }
 
 /* The downloadable CV and the two printed sheets have the same page breaks. */
-@page { size:A4; margin:12mm 14mm }
+@page { size:A4; margin:12mm 14mm; background:white }
 @media print {
-  html, body { background:white; color-scheme:light }
+  :root[data-theme], body { background:white; color-scheme:only light }
   body > :not(main) { display:none !important }
   .cv-page {
     --soft:#44483f;
@@ -186,7 +186,8 @@ a { color:inherit; text-underline-offset:.18em; text-decoration-thickness:1px }
   .cv-page :is(.cv-company,small) { color:var(--soft) }
   .cv-page article { break-inside:avoid }
   .cv-page article + article { margin-top:3mm }
-  .cv-page + .cv-page article + article { margin-top:4mm }
+  .cv-page + .cv-page article + article { margin-top:2.3mm }
+  .cv-page + .cv-page section { margin-top:3mm }
   .cv-page ul { margin-top:1mm; padding-left:4.5mm }
   .cv-page li::marker { color:var(--signal) }
   .cv-page li + li { margin-top:.6mm }
@@ -194,5 +195,5 @@ a { color:inherit; text-underline-offset:.18em; text-decoration-thickness:1px }
   .cv-skills p + p, .cv-credentials p + p { margin-top:1mm }
   .cv-page footer, .cv-running { display:flex; justify-content:space-between; align-items:baseline }
   .cv-page footer { margin-top:auto; padding-top:5mm; font-size:10pt; color:var(--soft) }
-  .cv-running { font-size:11.5pt }
+  .cv-running { padding-top:1pt; font-size:11.5pt }
 }
